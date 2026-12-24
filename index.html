@@ -49,7 +49,7 @@
 <script defer src="./runtime/react.js?v=d949f1c3687a" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script defer src="./runtime/react-dom.js?v=35f4f974f4b2" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script defer src="./cloud/firebase-config.js?v=e84a773713a9"></script>
-<script defer src="./cloud/client.js?v=f92613ff4485"></script>
+<script defer src="./cloud/client.js?v=746b4177a2ff"></script>
 <link rel="stylesheet" href="./ui/park/park.css?v=f2c885b1eb9a"><link rel="stylesheet" href="./ui/park/daily-reward.css?v=62fd1fd2af4f">
 <link rel="stylesheet" href="./ui/park/cabinet.css?v=937384b084ad">
 <link rel="stylesheet" href="./ui/header.css?v=cb9c4af81ea7">
@@ -1324,7 +1324,7 @@ class Component extends DCLogic {
         x.fillStyle = g; x.fillRect(0, 0, w, w); });
       const PAD = 34, glow = bmp(Math.ceil(frame.width + PAD * 2), Math.ceil(frame.height + PAD * 2), (x, w, h) => {
         // Put the bright core inside the visible paper: the old outer rim was clipped by the viewport.
-        const r = 6, X = PAD + 1, Y = PAD, W = frame.width - 2, H = frame.height;
+        const r = frame.width / 2 - 1, X = PAD + 1, Y = PAD, W = frame.width - 2, H = frame.height;
         for (const [width,blur,color] of [[11,26,'#ffaa14'],[7,14,'#ffcf40'],[2.5,5,'#fffce1']]) {
           x.shadowColor=color;x.shadowBlur=blur;x.strokeStyle=color;x.lineWidth=width;
           x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath();x.stroke();
@@ -1363,11 +1363,10 @@ class Component extends DCLogic {
     const T = frame.y, R = frame.x + frame.width, B = frame.y + frame.height, CX = frame.x + frame.width / 2, s1 = (R - CX), s2 = (B - T), tot = s1 * 2 + s2, o1 = s1 / tot, o2 = (s1 + s2) / tot;
     // cometas: saem do meio do botão, correm o aro dele até a ponta, sobem para o canto da moldura e dão a volta nela
     [[P.c1, 1], [P.c2, -1]].forEach(([el, side]) => {
-      const X = v => CX + (v - CX) * side, K = (x, y, o, op) => ({ offset: o, transform: 'translate3d(' + (X(x) - 29) + 'px,' + (y - 29) + 'px,0)', opacity: op });
-      if (late) { el.animate([K(CX, B, 0, 0), K(CX + 30, B, .04, 1), K(R, B, o1, 1), K(R, T, o2, 1), K(CX + 8, T, .97, 1), K(CX, T, 1, 0)], { duration: 520, delay: 50, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' }); return; }
+      const X = v => CX + (v - CX) * side, K = (x, y, o, op) => ({ offset: o, transform: 'translate3d(' + (X(x) - 29) + 'px,' + (y - 29) + 'px,0)', opacity: op }), volta = (a, b) => Array.from({ length: 13 }, (_, n) => { const g = Math.PI * (.04 + .94 * n / 12); return K(CX + s1 * Math.sin(g), (T + B) / 2 + s1 * Math.cos(g), a + (b - a) * n / 12, 1); });
+      if (late) { el.animate([K(CX, B, 0, 0), ...volta(.04, .97), K(CX, T, 1, 0)], { duration: 520, delay: 50, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' }); return; }
       const BY = originY, BR = button.x + button.width*.96, lead = D + 50, tt = lead + 520, f = t => t / tt;
-      el.animate([K(CX, BY, 0, 0), K(CX + 20, BY, f(30), 1), K(BR, BY, f(lead * .7), 1), K(R - 6, B + 6, f(lead), 1),
-        K(R, B, f(lead) + (1 - f(lead)) * o1 * .15, 1), K(R, T, f(lead) + (1 - f(lead)) * o2, 1), K(CX + 8, T, .97, 1), K(CX, T, 1, 0)], { duration: tt, easing: 'linear', fill: 'forwards' });
+      el.animate([K(CX, BY, 0, 0), K(CX + 20, BY, f(30), 1), K(BR, BY, f(lead * .7), 1), ...volta(f(lead), .97), K(CX, T, 1, 0)], { duration: tt, easing: 'linear', fill: 'forwards' });
     });
     if (late) return;
     const bx=originX, by=originY;
