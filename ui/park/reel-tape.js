@@ -25,10 +25,10 @@
    let symbol=TRAVEL[((index+column*4+(seed|0))%TRAVEL.length+TRAVEL.length)%TRAVEL.length];
    if(index>=0&&index<3)symbol=from[column+index*3];
    if(index>=anchor&&index<anchor+3)symbol=target[column+(index-anchor)*3];
-   if(index===-1)symbol=neighbor(from[column],-1);
-   if(index===3)symbol=neighbor(from[column+6],1);
-   if(index===anchor-1)symbol=neighbor(target[column],-1);
-   if(index===anchor+3)symbol=neighbor(target[column+6],1);
+   if(index===-1)symbol=root.KingRicoVizinhas?.sai(column,0)??neighbor(from[column],-1);
+   if(index===3)symbol=root.KingRicoVizinhas?.sai(column,1)??neighbor(from[column+6],1);
+   if(index===anchor-1)symbol=root.KingRicoVizinhas?.chega(column,0,target)??neighbor(target[column],-1);
+   if(index===anchor+3)symbol=root.KingRicoVizinhas?.chega(column,1,target)??neighbor(target[column+6],1);
    items.push(Object.freeze({index,symbol}));
   }
   return Object.freeze(items);
@@ -37,7 +37,7 @@
   const host=document.createElement('div'),film=document.createElement('div'),view=document.createElement('div');
   host.className='park-physical-reel';host.dataset.column=column;host.style.left=[34.333,164.333,294.333][column]+'px';
   const regions=movingWindows(column,cells);
-  if(!(regions.length===1&&regions[0][0]===0&&regions[0][1]===HEIGHT))host.style.clipPath='path("'+regions.map(([top,bottom])=>'M0 '+(top===0?0:top+4)+'H126V'+(bottom===HEIGHT?HEIGHT:bottom-4)+'H0Z').join(' ')+'")';
+  if(!(regions.length===1&&regions[0][0]===0&&regions[0][1]===HEIGHT))host.style.clipPath='path("'+regions.map(([top,bottom])=>'M-30 '+(top===0?-30:top+4)+'H156V'+(bottom===HEIGHT?HEIGHT+30:bottom-4)+'H-30Z').join(' ')+'")';
   film.className='park-physical-film';view.className='park-physical-window';
   // Clip the filtered surface itself as well as its host. A partial roll must
   // never paint blur over held rows when Chrome composites the wider tapes.
@@ -45,7 +45,7 @@
   // Keep the selected pair on a synchronized film inside the same clipped host.
   const detail=document.createElement('div'),tiger=document.createElement('div');
   detail.className=tiger.className='park-physical-film';
-  view.append(film);host.append(view,detail,tiger);
+  tiger.style.transform=detail.style.transform=film.style.transform='translate3d(0,64px,0)';view.append(film);host.append(view,detail,tiger);
   // Filter only the clipped126×512 viewport, never the full long tape or cabinet.
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),filter=document.createElementNS(ns,'filter'),blur=document.createElementNS(ns,'feGaussianBlur');
   const filterId='park-reel-motion-'+(++filterSerial);filter.id=filterId;
@@ -69,6 +69,7 @@
      else if(item.symbol===13)art.classList.add('is-tucker');
      else if(item.symbol===12)art.classList.add('is-tony');
      else art.style.backgroundPositionX=(item.symbol/11*100)+'%';
+     const fim=-Math.round(stop/PITCH);if(item.index===-1||item.index===fim-1)root.KingRicoVizinhas?.poe(tile,art,column,0);if(item.index===3||item.index===fim+3)root.KingRicoVizinhas?.poe(tile,art,column,1);
      tile.append(art);(item.symbol===FOCUS[0] ? detail : item.symbol===FOCUS[1] ? tiger : film).append(tile);
     }
     windows.forEach(n=>n.dataset.physicalMoving='true');
