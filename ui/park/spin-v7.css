@@ -155,7 +155,7 @@
 
 /* Legacy ID7 exists only in the saved opening board: display the normalized
    crown6 there too. This does not activate7 in draws or change its receipts. */
-.park-circus-stage .park-reels [data-reel-symbol="7"]{--reel-art:url('../../assets/symbols-v7-312eab.webp');--reel-size:1196.883117% 99.740260%;--reel-position:63.497514% 312.500000%;--reel-clip:0.811688% 0.000000% 0.000000% 1.688312%;background-image:var(--reel-art)!important;background-size:var(--reel-size)!important;background-position:var(--reel-position)!important;background-repeat:no-repeat!important;clip-path:inset(var(--reel-clip));backface-visibility:hidden;transform-origin:50% 86%;transform:translateZ(0)}
+.park-circus-stage .park-reels [data-reel-symbol="7"]{--reel-art:url('../../assets/symbols-v7-e62211.webp');--reel-size:1196.883117% 99.740260%;--reel-position:63.497514% 312.500000%;--reel-clip:0.811688% 0.000000% 0.000000% 1.688312%;background-image:var(--reel-art)!important;background-size:var(--reel-size)!important;background-position:var(--reel-position)!important;background-repeat:no-repeat!important;clip-path:inset(var(--reel-clip));backface-visibility:hidden;transform-origin:50% 86%;transform:translateZ(0)}
 
 /* Owner's flat-tape direction: no perspective bending of the artwork. */
 .park-circus-stage .park-reels>.park-reel-cell,
