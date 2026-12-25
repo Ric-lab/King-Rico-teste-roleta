@@ -90,7 +90,7 @@
      blur.setAttribute('stdDeviation',amount?'.35 '+amount:'0 0');view.style.filter=amount?'url(#'+filterId+')':'none';host.dataset.motionBlur=amount;}
 
    },
-   dispose(){if(disposed)return;disposed=true;host.remove();windows.forEach(n=>delete n.dataset.physicalMoving);}
+   dispose(fica){if(disposed)return;disposed=true;const fim=performance.now()+130,sai=()=>!fica||performance.now()>fim||windows.some(n=>n.classList.contains('kr-out'))?host.remove():requestAnimationFrame(sai);sai();windows.forEach(n=>delete n.dataset.physicalMoving);}
   };
  }
  root.KingRicoReelTape={PITCH,HEIGHT,FOCUS,movingWindows,motionBlur,bowAmount,neighbor,plan,create};
