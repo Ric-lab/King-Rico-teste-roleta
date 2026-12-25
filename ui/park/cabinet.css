@@ -101,7 +101,7 @@
 .park-physical-reel{position:absolute;top:219.5px;width:126px;height:382px;overflow:hidden;z-index:1;pointer-events:none;contain:paint}
 .park-tape-cell{position:absolute;left:0;width:126px;height:128px;overflow:hidden;transform-origin:50% 50%;backface-visibility:hidden}
 .park-physical-film{position:absolute;inset:0;will-change:transform;pointer-events:none}
-.park-tape-symbol{position:absolute;left:11.062825px;width:103.87435px;height:124px;background:url('../../assets/symbols-v7-e62211.webp') 0 50%/1200% 100% no-repeat;backface-visibility:hidden;transform-origin:50% 50%}
+.park-tape-symbol{position:absolute;left:11.062825px;width:103.87435px;height:124px;background:url('../../assets/symbols-v7-e539de.webp') 0 50%/1200% 100% no-repeat;backface-visibility:hidden;transform-origin:50% 50%}
 
 /* Each darkener follows the source alpha; empty sky and the white glass stay clear. */
 .park-meter-dimmer{display:none}
@@ -192,7 +192,7 @@
    Match the atlas aspect correction: contain would squash the square shield
    when the reel window compresses vertically. Uniform 86% sizing matches the
    visible height of other symbols without flattening; same while moving/resting. */
-[data-park-clover="true"],.park-tape-symbol[data-symbol="5"]{background-image:url('../../assets/symbols/shield-defense-blue-cross-v1.webp')!important;background-size:86% 86%!important;background-position:50% 50%!important}
+[data-park-clover="true"],.park-tape-symbol[data-symbol="5"]{background-image:url('../../assets/symbols/roda-escudo-934046.webp')!important;background-size:86% 86%!important;background-position:50% 50%!important}
 
 /* v7 step 2: approved shields dock below the shared account balance. */
 .kr-hud-row .park-shield-wallet{position:absolute;left:18px!important;right:auto!important;top:70px!important;width:108px!important;height:54px!important;min-height:calc(44px / var(--kr-hud-px-scale,1))!important;text-decoration:none;cursor:pointer;z-index:2;pointer-events:auto}

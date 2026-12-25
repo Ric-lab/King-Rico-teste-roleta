@@ -92,7 +92,7 @@
 @media(prefers-reduced-motion:reduce){.park-circus-rails.has-lit-goals .park-meter-goal{animation:none!important}}
 
 /* Tony v4: the approved head replaces only his three cells, never the symbol atlas. */
-[data-park-tony="true"],.park-tape-symbol.is-tony{background-image:url('../../assets/tony/head.webp')!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important}
+[data-park-tony="true"],.park-tape-symbol.is-tony{background-image:url('../../assets/symbols/roda-tony-5b60e4.webp')!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important}
 .park-tony-scene{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden}
 .park-tony-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .park-tony-lines polyline{fill:none;stroke:#ed3041;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #ffb3a5)}
@@ -111,7 +111,7 @@
 .park-tony-result h2{color:#79342d!important;text-shadow:none!important}.park-tony-result p{color:#79342d!important;opacity:1!important}
 
 /* Provisional Tucker artwork, enabled by the explicit preview demo only. */
-[data-park-tucker="true"],.park-tape-symbol.is-tucker{background:url('../../assets/tucker/head.webp') center/contain no-repeat!important}
+[data-park-tucker="true"],.park-tape-symbol.is-tucker{background:url('../../assets/symbols/roda-tucker-be927c.webp') center/contain no-repeat!important}
 .park-tucker-scene{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483000}
 .park-tucker-carrier{position:absolute;transform-origin:50% 0}
 .park-tucker-bird{position:absolute;opacity:0;z-index:2}
@@ -127,7 +127,7 @@
 @keyframes tuckerFlapRight{from{transform:rotate(21deg) scaleY(.56)}to{transform:rotate(-18deg) scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.park-tucker-scene .tucker-wing{animation:none!important}}
 
-[data-park-ray="true"],.park-tape-symbol.is-ray{background:url('../../assets/ray/head-v1.webp') center/contain no-repeat!important}
+[data-park-ray="true"],.park-tape-symbol.is-ray{background:url('../../assets/symbols/roda-ray-ee41ed.webp') center/contain no-repeat!important}
 .park-ray-scene{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483000}
 
 /* Cedars replace admission tickets, at the same established HUD anchor. */
