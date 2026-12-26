@@ -34,7 +34,7 @@ window.KING_RICO_PREVIEW_APP=true;
   function stopAutoFullscreen() { document.removeEventListener('click', enterOnPlay); }
   function enterOnPlay(event) {
     if (!event.isTrusted || !event.target?.closest?.('body')) return;
-    if (event.target.closest('a,.kr-menu-button,.tr-tela-cheia')) return;
+    if (event.target.closest('a,.kr-menu-button')) return;
     // Run after the game's click handler, within the SAME real user gesture.
     // Header/login/install/menu controls keep their own activation, even nested.
     if (!snapshot().canFullscreen) return;
@@ -74,7 +74,4 @@ window.KING_RICO_PREVIEW_APP=true;
     }
   };
   // Network-only worker: never cache balances, game pages or Google login.
-  if ('serviceWorker' in navigator) {
-    addEventListener('load', () => navigator.serviceWorker.register('/sw.js', {updateViaCache:'none'}).catch(() => {}), {once:true});
-  }
-})();
+  })();
