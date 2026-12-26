@@ -49,7 +49,7 @@
 <script defer src="./runtime/react.js?v=aa77ae4c49f5" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script defer src="./runtime/react-dom.js?v=feb8ddc9d056" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script defer src="./cloud/firebase-config.js?v=8a25ae73cca8"></script>
-<script defer src="./cloud/client.js?v=46dc57e9d7c0"></script>
+<script defer src="./cloud/client.js?v=49ab89b4eb81"></script>
 <link rel="stylesheet" href="./ui/park/park.css?v=75c9cb6a32ce"><link rel="stylesheet" href="./ui/park/daily-reward.css?v=0074177c20e6">
 <link rel="stylesheet" href="./ui/park/cabinet.css?v=66b9dbda590f">
 <link rel="stylesheet" href="./ui/header.css?v=692430a89797">
@@ -1675,7 +1675,7 @@ class Component extends DCLogic {
     catch (e) { cloud.error(e); }
     finally { this._recharging=false; }
   };
-  incBet = () => { if (!this.state.spinning && !this.state.feature) { this.sfxClick(); this.setState(s => { const cur = s.betIdx ?? this.startIdx(); const next = cur === 0 ? 2 : Math.min(BETS.length - 1, cur + 1); return { betIdx: next, hint: 'Aposta alterada' }; }, this.save); } };
+  incBet = () => { if (!this.state.spinning && !this.state.feature && !this._passe?.teto()) { this.sfxClick(); this.setState(s => { const cur = s.betIdx ?? this.startIdx(); const next = cur === 0 ? 2 : Math.min(this._passe?.topo() ?? BETS.length - 1, cur + 1); return { betIdx: next, hint: 'Aposta alterada' }; }, this.save); } };
   decBet = () => { if (!this.state.spinning && !this.state.feature) { this.sfxClick(); this.setState(s => { const cur = s.betIdx ?? this.startIdx(); const next = cur === 2 ? 0 : Math.max(0, cur - 1); return { betIdx: next, hint: 'Aposta alterada' }; }, this.save); } };
   toggleTurbo = () => { if (!this._pressed) this.click(true); this.setState(s => ({ turbo: !s.turbo, hint: !s.turbo ? 'Turbo ligado' : 'Turbo desligado' })); };
   toggleAuto = () => {
