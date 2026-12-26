@@ -1,8 +1,8 @@
 /* Three continuous physical tapes. Identity belongs to a tape index, never a row. */
 (function(root){
- const PITCH=128,HEIGHT=512,ORDER=[10,2,0,6,8,5,11,12,13,14];
+ const PITCH=128,HEIGHT=512,ORDER=[10,2,0,6,8,5,9,11,12,13,14];
  // Decorative travel only. One blue landmark per five or six symbols.
- const TRAVEL=[10,2,0,6,13,8,5,0,11,12,14];
+ const TRAVEL=[10,2,0,6,13,8,5,9,0,11,12,14];
  // Only diamond and Tiger retain detail in motion.
  const FOCUS=Object.freeze([0,12]);
  let filterSerial=0;
