@@ -275,7 +275,7 @@ a:hover { color: #fff3c4; }
   </div>
 
 <sc-if value="{{ showAd }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ watchAd }}" aria-label="Ver anúncio e ganhar 1000 moedas" class="kr-hud-ad"><span class="kr-ad-disc" aria-hidden="true"></span><span class="kr-ad-art" aria-hidden="true"><svg class="kr-ad-play" viewBox="0 0 40 32"><defs><linearGradient id="krAdPlayBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b78"></stop><stop offset=".52" stop-color="#e52542"></stop><stop offset="1" stop-color="#aa1029"></stop></linearGradient></defs><rect x="2" y="4.5" width="36" height="25.5" rx="8.5" fill="#70091b"></rect><rect x="2" y="2" width="36" height="25.5" rx="8.5" fill="url(#krAdPlayBg)" stroke="#ffe599" stroke-width="2.2"></rect><path d="M8 6.3h24" stroke="#fff" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"></path><path d="M16 9.3c0-1.15 1.25-1.85 2.25-1.25l8.5 5.2c.95.58.95 1.92 0 2.5l-8.5 5.2c-1 .6-2.25-.1-2.25-1.25Z" fill="#70091b" transform="translate(0 1.4)"></path><path d="M16 9.3c0-1.15 1.25-1.85 2.25-1.25l8.5 5.2c.95.58.95 1.92 0 2.5l-8.5 5.2c-1 .6-2.25-.1-2.25-1.25Z" fill="#fffaf0"></path></svg><img class="kr-ad-coin" src="assets/symbols/sym-coin.webp" alt=""></span><span class="kr-ad-pill"><b>+1.000</b></span></button></sc-if>
-<x-import from="./ui/menu.js?v=60debfa17eb6" component="MenuButton" dc-props="{{ menuButton }}"></x-import>
+<x-import from="./ui/menu.js?v=v59-ajuda" component="MenuButton" dc-props="{{ menuButton }}"></x-import>
 </div>
 
 
@@ -329,7 +329,7 @@ a:hover { color: #fff3c4; }
     </div>
   </sc-if>
 
-  <x-import from="./ui/menu.js?v=60debfa17eb6" component="MenuPanel" dc-props="{{ menuProps }}"></x-import>
+  <x-import from="./ui/menu.js?v=v59-ajuda" component="MenuPanel" dc-props="{{ menuProps }}"></x-import>
 
   <sc-if value="{{ pays }}" hint-placeholder-val="{{ false }}">
     <div data-overlay="pays" onClick="{{ togglePays }}" role="button" style="position: absolute; left: {{ ovX }}; right: {{ ovX }}; top: {{ ovT }}; bottom: {{ ovB }}; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: radial-gradient(120% 80% at 50% 30%, rgba(70,14,100,.97), rgba(12,2,24,.98)); cursor: pointer; animation: fcFade .2s ease-out;">
@@ -1763,7 +1763,7 @@ class Component extends DCLogic {
       showAd: !s.homeOpen,
       menuButton: {onClick:this.toggleMenu,onPointerDown:this.pressMenu,onPointerUp:this.pressUp,hidden:!!s.homeOpen,style:{marginTop:-(s.hudD || 0)+'px'}},
       menuProps: {open:!!s.menu,onClose:this.closeMenu,onPaytable:this.openPays,screen:'Fortune Circus',
-        details:'Gire os símbolos e veja os prêmios na tabela. Guarde 5 joias para abrir o bônus.',
+        details:'Três joias em linha guardam uma joia. Se houver uma troca que forme trinca, o jogo usa uma joia para trocar duas peças vizinhas, no máximo uma vez por giro. Com 5 joias guardadas, outra trinca de joias dá um giro grátis.',
         sfxLvl:s.sfxLvl ?? 2,vibLvl:s.vibLvl ?? 2,onSfx:this.setSfx,onVib:this.setVib},
       hint: s.hint, turbo: s.turbo, auto: s.auto, pays: s.pays, menu: s.menu,
       soundIcon: s.sound ? '♪' : '✕',

@@ -45,6 +45,7 @@ function MenuButton({onClick,style,hidden,disabled,onPointerDown,onPointerUp}) {
 
 function MenuPanel({open,onClose,onPaytable,onNewRound,newRoundLabel='Nova cartela',screen,details,sfxLvl=2,vibLvl=2,onSfx,onVib,musLvl=1,onMus}) {
   const cloud=window.KingRicoCloud;
+  const localPreview=cloud?.uid==='park-preview';
   const [player,setPlayer]=React.useState(cloud?.player);
   const app=window.KingRicoApp;
   const [appState,setAppState]=React.useState(()=>app?.snapshot());
@@ -109,7 +110,8 @@ function MenuPanel({open,onClose,onPaytable,onNewRound,newRoundLabel='Nova carte
           h('span',{className:'kr-menu-label'},'Tabela de pagamentos'),
           h('span',{className:'kr-menu-arrow','aria-hidden':true},'›'))),
       h('div',{className:'kr-menu-progress'},h('h3',null,'Seu progresso'),h('p',null,details),
-        h('p',null,cloud?.enabled
+        localPreview && h('p',null,'Sure Win custa 5 vezes a aposta e garante uma trinca. O prêmio pode ser menor que o custo.'),
+        h('p',null,cloud?.enabled && !localPreview
           ? 'Saldo e ajustes salvos na sua conta Google e compartilhados entre os jogos.'
           : 'Saldo e ajustes salvos neste aparelho.'),
         h('p',null,'Moedas virtuais, sem dinheiro real.')),
