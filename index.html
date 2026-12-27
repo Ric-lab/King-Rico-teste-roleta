@@ -785,9 +785,12 @@ class Component extends DCLogic {
         } else if (c.suspense === 'soft') {
           const m0 = v0 * c.D, m1 = c.vT * c.D, e2 = e1 + c.S2, B = 240 * R.spT;
           if (t < e1) { const u = (t - c.s) / c.D; p = herm(u, c.ps, c.pe, m0, m1); v = Math.abs(dherm(u, c.ps, c.pe, m0, m1) / c.D); if (!c.teased && u > 0.9) { c.teased = true; c.onTease && c.onTease(); } }
-          else if (t < e2) { const u = (t - e1) / c.S2, n0 = c.vT * c.S2; p = herm(u, c.pe, c.pf, n0, 0); v = Math.abs(dherm(u, c.pe, c.pf, n0, 0) / c.S2); if (!c.hit && u > 0.985) { c.hit = true; c.onImpact && c.onImpact(); } }
+          else if (t < e2) { const u = (t - e1) / c.S2, n0 = c.vT * c.S2; p = herm(u, c.pe, c.pf, n0, 0); v = Math.abs(dherm(u, c.pe, c.pf, n0, 0) / c.S2); }
           else if (t < e2 + B) { const u = (t - e2) / B; p = c.pf + 4 * Math.sin(Math.PI * u) * (1 - u); v = 0; }
           else { p = c.pf; v = 0; land = true; }
+          // At 60 Hz a frame can skip the last 8.55 ms of the approach.
+          // Keep the impact due through settling, even on the landing frame.
+          if (!c.hit && t > e1 + .985 * c.S2) { c.hit = true; c.onImpact?.(); }
         } else
         if (t < e1) { const u = (t - c.s) / c.D; p = c.ps + d * eob(u); v = Math.abs(d * deob(u) / c.D); if (!c.suspense && !c.hit && u >= 0.4545) { c.hit = true; c.onImpact && c.onImpact(); } if (c.suspense && !c.teased && u >= 0.4545) { c.teased = true; c.onTease && c.onTease(); } }
         else if (c.suspense && t < e1 + c.H) { const u = (t - e1) / c.H; p = c.pe + 10 * u * u; v = 20 * u / c.H; }
