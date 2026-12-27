@@ -12,3 +12,19 @@
 @media (max-height: 680px) {
   .park-circus-stage .kr-wheel.kr-wheel .park-wheel-pointer { --altura: 23px; }
 }
+
+/* O número precisa ser legível com a barra cheia, em trânsito ou vazia. */
+.park-circus-stage .kr-carimbos span {
+  left: calc(50% + 2px);
+  right: auto;
+  transform: translateX(-50%);
+  width: max-content;
+  padding: 0 6px;
+  background: #201346;
+  border-radius: 8px;
+  color: #fff;
+  text-shadow: none;
+}
+.park-circus-stage .kr-carimbos[data-pronto] span { color: #ffdf80; }
+.kr-passe .visto .preco.libera { line-height: calc(var(--u) * 18); gap: 3px; }
+.kr-passe .visto .preco.libera b { font-size: calc(var(--u) * 16); }
