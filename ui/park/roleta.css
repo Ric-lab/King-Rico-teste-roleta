@@ -1,0 +1,14 @@
+/* Dimensões em unidades do palco. A ponta fica a 9,5 do topo do aro,
+   mantendo a distância até o multiplicador durante o giro e o zoom. */
+.park-circus-stage .kr-wheel.kr-wheel .park-wheel-pointer {
+  --altura: 20.5px;
+  width: calc(var(--altura) * 25.2 / 23.5);
+  height: var(--altura);
+  left: calc(50% - var(--altura) * 12.6 / 23.5);
+  top: calc(9.5px - var(--altura));
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px #260c45aa);
+}
+@media (max-height: 680px) {
+  .park-circus-stage .kr-wheel.kr-wheel .park-wheel-pointer { --altura: 23px; }
+}
