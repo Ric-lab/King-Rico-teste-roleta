@@ -55,7 +55,7 @@ class Component extends DCLogic {
       img.decode?.().catch(() => {});
     });
     this._body = stage.querySelector('[data-k="body"]');
-    this._api = { play: m => this.play(m), reelStop: column => {
+    this._api = { tom: { forca: 1, sorri: false }, play: m => this.play(m), reelStop: column => {
       if (this.mood() === "root") this._stop = {column, at:performance.now()};
     } }; window.KingRico = this._api;
     this._visibility = () => { this._last = performance.now(); if (this.mood() === 'idle') this.mt = this._last; };
@@ -76,6 +76,7 @@ class Component extends DCLogic {
   pose(t, u, m) {
     let f = 'master', y = 0, r = 0, sx = 1, sy = 1;
     if (m === 'idle') {
+      if (this._api?.tom.sorri) f = 'happy';
       // Two normal blinks, then a gentle one-eye wink.
       const p = u % 4.8, cycle = Math.floor(u / 4.8);
       if (p > 4.55 && p < (cycle % 3 === 2 ? 4.75 : 4.69)) f = cycle % 3 === 2 ? 'wink' : 'blink';
@@ -98,6 +99,22 @@ class Component extends DCLogic {
       y=6*dip-19*lift+5*land-5*after;
       r=-3.1*lift+1.4*land-.8*after;
       sx=1+.038*(dip+land)-.024*lift; sy=1-.04*(dip+land)+.032*lift;
+    } else if (m === 'espera') {
+      // Expectativa: inclina para a slot, acompanha de um lado ao outro e volta.
+      if (u >= 1.5) return this.pose(t, u - 1.5, 'idle');
+      const h = Math.sin(u / 1.5 * Math.PI);
+      f = u < 1.34 ? 'look' : 'master'; y = 6 * h; r = 2.4 * h * Math.sin(u * 3.6); sx = 1 + .014 * h; sy = 1 - .016 * h;
+    } else if (m === 'torce') {
+      // Torcida: olha para a slot, dá dois pulinhos de punho erguido e pisca.
+      if (u >= 2.1) return this.pose(t, u - 2.1, 'idle');
+      if (u < .5) { const h = Math.sin(u / .5 * Math.PI / 2); f = 'look'; y = 6 * h; sy = 1 - .02 * h; sx = 1 + .016 * h; }
+      else if (u < 1.5) { const p = (u - .5) % .5 / .5, arc = Math.sin(Math.min(1, p / .72) * Math.PI); f = p < .8 ? 'cheerRise' : 'happy'; y = 3 - 17 * arc; r = (u < 1 ? -1.6 : 1.6) * arc; sx = 1 - .016 * arc; sy = 1 + .02 * arc; }
+      else f = u < 1.86 ? 'wink' : 'happy';
+    } else if (m === 'pisca') {
+      // Devolveu parte: acena de leve e pisca, sem pular.
+      if (u >= 1.1) return this.pose(t, u - 1.1, 'idle');
+      const h = Math.sin(Math.min(1, u / .5) * Math.PI);
+      f = u > .16 && u < .62 ? 'wink' : 'master'; y = 4 * h; r = 1.2 * h; sy = 1 - .014 * h; sx = 1 + .012 * h;
     } else if (m === 'sad') {
       if (u >= .56) return this.pose(t, u - .56, 'idle');
       f = 'sad'; const h = Math.sin(u / .56 * Math.PI);
@@ -119,11 +136,12 @@ class Component extends DCLogic {
         if (p < .78) { const sq = Math.sin((p - .64) / .14 * Math.PI); y = 4 * sq; sx = 1 + .04 * sq; sy = 1 - .045 * sq; }
       }
     }
+    if (m === 'dance') r += 3.4 * Math.sin(u * 5);
     return {f,y,r,sx,sy};
   }
   frame(now) {
     const stage = this.rStage.current; if (!stage || !this._frames) return;
-    const m = this.mood(), u = Math.max(0,(now-this.mt)/1000), q = this.pose(now/1000,u,m);
+    const m = this.mood(), u = Math.max(0,(now-this.mt)/1000), q = this.pose(now/1000,u,m), forca = this._api.tom.forca; q.y *= forca; q.r *= forca;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) { q.y = 0; q.r = 0; q.sx = 1; q.sy = 1; }
     const source = this._frames[q.f];

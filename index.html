@@ -49,7 +49,7 @@
 <script defer src="./runtime/react.js?v=aa77ae4c49f5" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script defer src="./runtime/react-dom.js?v=feb8ddc9d056" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script defer src="./cloud/firebase-config.js?v=8a25ae73cca8"></script>
-<script defer src="./cloud/client.js?v=v63"></script>
+<script defer src="./cloud/client.js?v=118d2994a5d4"></script>
 <link rel="stylesheet" href="./ui/park/park.css?v=75c9cb6a32ce"><link rel="stylesheet" href="./ui/park/daily-reward.css?v=0074177c20e6">
 <link rel="stylesheet" href="./ui/park/cabinet.css?v=79daa6d8c40b">
 <link rel="stylesheet" href="./ui/header.css?v=692430a89797">
@@ -57,7 +57,7 @@
 <link rel="stylesheet" href="./ui/controls.css?v=75065ca97762">
 <link rel="stylesheet" href="./ui/park/spin-v7.css?v=d149726c3026">
 <link rel="stylesheet" href="./ui/park/reel-symbols.css?v=b35d588e045f">
-<link rel="stylesheet" href="./ui/park/roleta.css?v=8">
+<link rel="stylesheet" href="./ui/park/roleta.css?v=3603cb0c238e">
 <!-- reel-art-preload:start -->
 <link rel="preload" as="image" href="./assets/symbols-v7-d41eb1.webp" data-reel-preload>
 <link rel="preload" as="image" href="./assets/symbols/roda-bau-1894a1.webp" data-reel-preload>
@@ -275,7 +275,7 @@ a:hover { color: #fff3c4; }
   </div>
 
 <sc-if value="{{ showAd }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ watchAd }}" aria-label="Ver anúncio e ganhar 1000 moedas" class="kr-hud-ad"><span class="kr-ad-disc" aria-hidden="true"></span><span class="kr-ad-art" aria-hidden="true"><svg class="kr-ad-play" viewBox="0 0 40 32"><defs><linearGradient id="krAdPlayBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b78"></stop><stop offset=".52" stop-color="#e52542"></stop><stop offset="1" stop-color="#aa1029"></stop></linearGradient></defs><rect x="2" y="4.5" width="36" height="25.5" rx="8.5" fill="#70091b"></rect><rect x="2" y="2" width="36" height="25.5" rx="8.5" fill="url(#krAdPlayBg)" stroke="#ffe599" stroke-width="2.2"></rect><path d="M8 6.3h24" stroke="#fff" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"></path><path d="M16 9.3c0-1.15 1.25-1.85 2.25-1.25l8.5 5.2c.95.58.95 1.92 0 2.5l-8.5 5.2c-1 .6-2.25-.1-2.25-1.25Z" fill="#70091b" transform="translate(0 1.4)"></path><path d="M16 9.3c0-1.15 1.25-1.85 2.25-1.25l8.5 5.2c.95.58.95 1.92 0 2.5l-8.5 5.2c-1 .6-2.25-.1-2.25-1.25Z" fill="#fffaf0"></path></svg><img class="kr-ad-coin" src="assets/symbols/sym-coin.webp" alt=""></span><span class="kr-ad-pill"><b>+1.000</b></span></button></sc-if>
-<x-import from="./ui/menu.js?v=v59-recibo" component="MenuButton" dc-props="{{ menuButton }}"></x-import>
+<x-import from="./ui/menu.js?v=f8e8a0e3a0f3" component="MenuButton" dc-props="{{ menuButton }}"></x-import>
 </div>
 
 
@@ -329,7 +329,7 @@ a:hover { color: #fff3c4; }
     </div>
   </sc-if>
 
-  <x-import from="./ui/menu.js?v=v59-recibo" component="MenuPanel" dc-props="{{ menuProps }}"></x-import>
+  <x-import from="./ui/menu.js?v=f8e8a0e3a0f3" component="MenuPanel" dc-props="{{ menuProps }}"></x-import>
 
   <sc-if value="{{ pays }}" hint-placeholder-val="{{ false }}">
     <div data-overlay="pays" onClick="{{ togglePays }}" role="button" style="position: absolute; left: {{ ovX }}; right: {{ ovX }}; top: {{ ovT }}; bottom: {{ ovB }}; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: radial-gradient(120% 80% at 50% 30%, rgba(70,14,100,.97), rgba(12,2,24,.98)); cursor: pointer; animation: fcFade .2s ease-out;">
@@ -589,9 +589,9 @@ class Component extends DCLogic {
   isCeleb() { return !!(this._celebHold || (this._dances || []).length || this._cfRun); }
   syncCeleb() {
     const on = this.isCeleb();
-    if (!on && !this.state.spinning && !this._tonyPlaying && !this._tuckerPlaying && !this._rayPlaying && ['happy','cheer'].includes(this.state.kingMood)) this.kingSet('idle');
+    if (!on && !this.state.spinning && !this._tonyPlaying && !this._tuckerPlaying && !this._rayPlaying && ['happy','cheer','dance'].includes(this.state.kingMood)) this.kingSet('idle');
     if (on !== !!this.state.celeb) this.setState({ celeb: on });
-    if (!on && this._autoPending) { this._autoPending = false; if (this.state.auto && !this.state.spinning && !this.state.feature) { this.cancelJob(this._autoTimer); this._autoTimer = this.later(() => { if (this.state.auto && !this.isCeleb()) this.doSpin(); }, 600); } }
+    if (!on && this._autoPending) { this._autoPending = false; if (this.state.auto && !this.state.spinning && !this.state.feature) { this.cancelJob(this._autoTimer); this._autoTimer = this.later(() => { if (this.state.auto && !this.isCeleb()) this.doSpin(); }, this._sessao?.ritmo().vao ?? 600); } }
   }
   danceClear() {
     (this._dances || []).forEach(o => { o.nodes.forEach(n => n.remove()); if (o.sym) (o.symbols||[o.sym]).forEach(n=>n.style.visibility=''); this.cancelJob(o.t); });
@@ -707,8 +707,8 @@ class Component extends DCLogic {
   }
   reelsStart(cells,target=this.state.grid) {
     this.reelsHalt();
-    const turbo = !!this.state.turbo, spT = turbo ? 0.6 : 1;
-    this._rs = { t0: this.now(), spT, v0: 3.35 * (turbo ? 1.35 : 1), A: turbo ? 115 : 155, cells: {} };
+    const turbo = !!this.state.turbo, q = this._sessao?.ritmo(), spT = q ? q.giro : turbo ? 0.6 : 1;
+    this._rs = { t0: this.now(), spT, v0: 3.35 * (q ? q.v : turbo ? 1.35 : 1), A: q ? q.A : turbo ? 115 : 155, cells: {} };
     this._rs.groups=this.reelColumns(cells);this._rs.tapes={};this._rs.from=this.state.grid.slice();this._rs.target=target.slice();
     this._rs.groups.forEach(group=>{this._rs.cells[group[0]]=null;});
     // rAF freezes in background tabs; fall back to a timer so a spin always resolves
@@ -789,8 +789,6 @@ class Component extends DCLogic {
           else if (t < e2) { const u = (t - e1) / c.S2, n0 = c.vT * c.S2; p = herm(u, c.pe, c.pf, n0, 0); v = Math.abs(dherm(u, c.pe, c.pf, n0, 0) / c.S2); }
           else if (t < e2 + B) { const u = (t - e2) / B; p = c.pf + 4 * Math.sin(Math.PI * u) * (1 - u); v = 0; }
           else { p = c.pf; v = 0; land = true; }
-          // At 60 Hz a frame can skip the last 8.55 ms of the approach.
-          // Keep the impact due through settling, even on the landing frame.
           if (!c.hit && t > e1 + .985 * c.S2) { c.hit = true; c.onImpact?.(); }
         } else
         if (t < e1) { const u = (t - c.s) / c.D; p = c.ps + d * eob(u); v = Math.abs(d * deob(u) / c.D); if (!c.suspense && !c.hit && u >= 0.4545) { c.hit = true; c.onImpact && c.onImpact(); } if (c.suspense && !c.teased && u >= 0.4545) { c.teased = true; c.onTease && c.onTease(); } }
@@ -1174,7 +1172,7 @@ class Component extends DCLogic {
     if (!this._pressed && !this._autoSpin && performance.now() - (this._spinTouchAt ?? -Infinity) > 300) { this.hap('spinPress'); this.click(true, 'spin'); this._spinTouchDown?.(); setTimeout(() => { this._spinTouchUp?.(); this.click(false, 'spin'); }, 65); }
     this._spinQueued = true; this.setState({ queued: true, winCells: [], winLines: [], winDim: false, winCalm: true });
     this.spinFx(false); this._fxFired = true;
-    setTimeout(() => { this._spinQueued = false; this.setState({ queued: false }); this.doSpin(); }, 280);
+    setTimeout(() => { this._spinQueued = false; this.setState({ queued: false }); this.doSpin(); }, Math.max(280, this._sessao?.falta() ?? 0));
   };
   doSpin = async () => {
     if (this.state.spinning || this.state.feature || this._featPending) return;
@@ -1187,17 +1185,12 @@ class Component extends DCLogic {
     try { cloudResult = await cloud.spin('circus', bet); this._cloudSpin = cloudResult; }
     catch (e) { this.setState({ spinning: false, auto: false }); cloud.error(e); return; }
     finally { this._cloudRequest = false; }
+    this._spinDebit = { before: cloudResult.balanceBefore, debited: cloudResult.balanceDebited };
 
-    // A troca com joia substitui _cloudSpin por um recibo de custo zero.
-    // Preserve o débito original, inclusive para Sure Win e giros grátis.
-    this._spinDebit = {
-      before: cloudResult.balanceBefore,
-      debited: cloudResult.balanceDebited
-    };
     if(cloudResult.outcome.feature&&this._parkBeginGoodLuck){this._parkBeginGoodLuck(cloudResult,bet);return;}
 
     const target = (cloudResult.outcome.defense?.beforeGrid || cloudResult.outcome.grid).slice();
-    const anticipate = LINES.slice(0,5).some(line => { const a = line.find(i => i % 3 === 0), b = line.find(i => i % 3 === 1); return target[a] !== PEACH && target[a] === target[b]; });
+    this._festa?.comeca(); const cena = this._festa?.gira(target), anticipate = this._festa ? !!cena : LINES.slice(0,5).some(line => { const a = line.find(i => i % 3 === 0), b = line.find(i => i % 3 === 1); return target[a] !== PEACH && target[a] === target[b]; });
 
     this.danceClear();
     this.setState({
@@ -1214,19 +1207,19 @@ class Component extends DCLogic {
     this.reelsStart(STOP_ORDER,target);
     const spT = this.state.turbo ? 0.6 : 1, columns = this.reelColumns(STOP_ORDER); let left = columns.length;
     columns.forEach((cells, k) => {
-      const suspense = k === columns.length - 1 && anticipate ? (this.state.auto ? 'big' : 'soft') : false;
+      const suspense = k === columns.length - 1 && anticipate ? (cena ? this._festa.parada() : this.state.auto ? 'big' : 'soft') : false;
       const note = NOTES[k * 3 + 2];
-      this.reelColumnStop(cells, (this.state.turbo ? 1190 : 1810) + k * 305, {
-        suspense,
+      this.reelColumnStop(cells, (this._sessao ? this._sessao.ritmo().primeira + k * this._sessao.ritmo().passo : (this.state.turbo ? 1190 : 1810) + k * 305), {
+        suspense, ...(suspense && cena ? this._festa.tempos() : {}),
         onTile: () => this.setState(s => { const grid = s.grid.slice(); cells.forEach(cell => { grid[cell] = target[cell]; }); return { grid }; }),
-        onTease: () => { try { if (suspense === 'big') { this.sfxAntic(); this.hap('tease'); } else this.pluck(note * 0.75, 0.03, 0.3); } catch (e) {} },
+        onTease: () => { try { if (suspense === 'big' && !cena) { this.sfxAntic(); this.hap('tease'); } else this.pluck(note * 0.75, 0.03, 0.3); } catch (e) {} },
         onImpact: () => { try { window.KingRico?.reelStop?.(k); this.reelLatch(note, k === columns.length - 1); } catch (e) {} this.hap(k === columns.length - 1 ? 'lastStop' : 'reelStop'); },
         onDone: () => {
           this.setState(s => ({ spinCells: s.spinCells.filter(cell => !cells.includes(cell)), antic: k === 1 ? anticipate : (k === 2 ? false : s.antic) }));
-          if (k === 1 && anticipate) this.later(() => this.sfxAntic(), 40);
+          if (k === 1 && anticipate) this.later(() => this._festa ? this._festa.suspense() : this.sfxAntic(), 40);
           if (--left === 0) {
             this.stopWhirr();
-            this.later(() => this.payout(cloudResult.outcome.res, bet), 65);
+            this.later(() => { this._festa?.limpa(); this.payout(cloudResult.outcome.res, bet); }, 65);
           }
         }
       });
@@ -1237,8 +1230,9 @@ class Component extends DCLogic {
   payout(res, bet) {
     // Reveal the emotion only after the last reel. No stale idle timeout.
     const hasSpecial = !!(res.peach.length || this._cloudSpin?.outcome?.cedarLines?.length);
-    this.kingSet(res.win >= bet * 20 ? 'cheer' : res.win > 0 || hasSpecial ? 'happy' : 'sad');
-    const big = res.win >= bet * 20, got = res.peach.length;
+    const big = this._festa ? this._festa.grande(res.win, bet) : res.win >= bet * 20;
+    this.kingSet(this._festa ? this._festa.rei(res.win, bet, hasSpecial) : big ? 'cheer' : res.win > 0 || hasSpecial ? 'happy' : 'sad');
+    const got = res.peach.length;
     const tot = (this.state.peaches || 0) + got, pc = Math.min(PEACH_GOAL, tot), peach = pc >= PEACH_GOAL;
     const goodLuck = !!this._cloudSpin?.outcome?.feature;
     this._bonusReady = peach;
@@ -1251,7 +1245,7 @@ class Component extends DCLogic {
       cameraBig: big, coins: big, shake: big ? 'fcShake .5s ease-in-out 2' : 'none',
       balance: Math.round((this.balance() + res.win) * 100) / 100, balPending: Math.round(((this.state.balPending || 0) + res.win) * 100) / 100,
     });
-    if (res.win > 0) { if(!got)this.sfxWin(big); if (big&&!got) this.sfxCoins(); this.hap(res.full ? 'jackpot' : big ? 'winBig' : res.win >= bet * 4 ? 'winMid' : 'win'); this.later(() => this.lightsFlash(big || res.win >= bet * 4), 120); }
+    if (res.win > 0 && !this._festa?.quieta()) { if(!got)this.sfxWin(big); if (big&&!got) this.sfxCoins(); this.hap(res.full ? 'jackpot' : big ? 'winBig' : res.win >= bet * 4 ? 'winMid' : 'win'); this.later(() => this.lightsFlash(big || res.win >= bet * 4), 120); }
     else this.lightsRest(); // sem prêmio: luzes voltam à meia luz quando o último rolo para
     this.save();
     // all reels have stopped: each Roleta symbol spins and flies to the counter
@@ -1273,7 +1267,7 @@ class Component extends DCLogic {
         };
         return launch();
       }
-      if (this.state.auto) { this.cancelJob(this._autoTimer); this._autoTimer = this.later(() => { if (this.state.auto && !this.state.feature) this.doSpin(); }, 600); }
+      if (this.state.auto) { this.cancelJob(this._autoTimer); this._autoTimer = this.later(() => { if (this.state.auto && !this.state.feature) this.doSpin(); }, this._sessao?.ritmo().vao ?? 600); }
     };
     const lbls = res.win > 0 ? this.lineLabels(res, bet, this.state.grid) : null;
     if (res.win > 0) this.later(() => this.barPrize(res.win, bet, next, lbls), got ? wait : (this._payLead ?? 250)+cloverHold);
@@ -1281,12 +1275,9 @@ class Component extends DCLogic {
   }
   lastSpinSummary() {
     if (!this._spinDebit || this.cloudBusy() || this.state.balPending) return null;
-    const { before, debited } = this._spinDebit;
-    const final = this._cloudSpin?.baseBalance;
+    const { before, debited } = this._spinDebit, final = this._cloudSpin?.baseBalance;
     if (![before, debited, final].every(Number.isFinite)) return null;
-    const start = Math.round(before * 100);
-    const paid = Math.round(debited * 100);
-    const end = Math.round(final * 100);
+    const start = Math.round(before * 100), paid = Math.round(debited * 100), end = Math.round(final * 100);
     return { cost: (start - paid) / 100, change: (end - start) / 100 };
   }
   lineLabels(res, bet, grid) {
@@ -1679,7 +1670,7 @@ class Component extends DCLogic {
         this.setState({ grid: g, winCells: [], winLines: [], lineLbl: null, winDim: false, goldGrid: false });
         this._celebHold = false; this.syncCeleb(); this.kingSet('idle');
         this.save();
-        if (this.state.auto) { this.cancelJob(this._autoTimer); this._autoTimer = this.later(() => { if (this.state.auto && !this.state.feature) this.doSpin(); }, 600); }
+        if (this.state.auto) { this.cancelJob(this._autoTimer); this._autoTimer = this.later(() => { if (this.state.auto && !this.state.feature) this.doSpin(); }, this._sessao?.ritmo().vao ?? 600); }
       }, 1800);
     };
     if(res.win>0)this.later(()=>this.barPrize(res.win,bet,after,lbls),650);

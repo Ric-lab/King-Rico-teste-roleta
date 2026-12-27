@@ -54,6 +54,7 @@ function MenuPanel({open,onClose,onPaytable,onNewRound,newRoundLabel='Nova carte
   const app=window.KingRicoApp;
   const [appState,setAppState]=React.useState(()=>app?.snapshot());
   const [appHelp,setAppHelp]=React.useState('');
+  const [,pinta]=React.useState(0),passo=window.KingRicoRitmo;
   const panel=React.useRef(null);
   React.useEffect(()=>cloud?.watch(setPlayer),[cloud]);
   React.useEffect(()=>app?.watch(setAppState),[app]);
@@ -87,11 +88,11 @@ function MenuPanel({open,onClose,onPaytable,onNewRound,newRoundLabel='Nova carte
   const appButton=(label,icon,action)=>h('button',{type:'button',className:'kr-menu-row kr-menu-app-button',onClick:()=>appAction(action)},
     h('span',{className:'kr-menu-icon','aria-hidden':true},icon),h('span',{className:'kr-menu-label'},label),
     h('span',{className:'kr-menu-arrow','aria-hidden':true},'›'));
-  const levels=(label,icon,value,change)=>h('div',{className:'kr-menu-row'},
+  const levels=(label,icon,value,change,nomes=['OFF','50%','100%'])=>h('div',{className:'kr-menu-row'},
     h('span',{className:'kr-menu-icon','aria-hidden':true},icon),
     h('span',{className:'kr-menu-label'},label),
     h('div',{className:'kr-menu-levels',role:'group','aria-label':label},
-      ...['OFF','50%','100%'].map((name,i)=>h('button',{key:i,type:'button',
+      ...nomes.map((name,i)=>h('button',{key:i,type:'button',
         'aria-label':name,'aria-pressed':value===i,onClick:()=>change(i)},name))));
   return window.ReactDOM.createPortal(h('div',{className:'kr-menu-shade',
     onClick:event=>{if(event.target===event.currentTarget) onClose();}},
@@ -110,6 +111,7 @@ function MenuPanel({open,onClose,onPaytable,onNewRound,newRoundLabel='Nova carte
         appState && !appState.installed && appState.canInstall !== false && appButton('Instalar no celular','↓',app.install),
         appHelp && h('p',{className:'kr-menu-app-help',role:'status'},appHelp),
         window.KingRicoPreviewPicker && h('button',{type:'button',className:'kr-menu-row kr-menu-app-button',onClick:()=>{onClose();window.KingRicoPreviewPicker();}},h('span',{className:'kr-menu-icon','aria-hidden':true},'🎯'),h('span',{className:'kr-menu-label'},'Escolhas'),h('span',{className:'kr-menu-arrow','aria-hidden':true},'›')),
+        passo && levels('Ritmo','»',passo.valor(),i=>{passo.muda(i);pinta(n=>n+1);},passo.nomes),
         onMus && levels('Música','♪',musLvl,onMus),levels('Efeitos sonoros','♫',sfxLvl,onSfx),levels('Vibração','≈',vibLvl,onVib),
         onNewRound && h('button',{type:'button',className:'kr-menu-row kr-menu-app-button',onClick:onNewRound},h('span',{className:'kr-menu-label'},newRoundLabel),h('span',{className:'kr-menu-arrow','aria-hidden':true},'›')),
         onPaytable && h('button',{type:'button',className:'kr-menu-row kr-menu-paytable',
