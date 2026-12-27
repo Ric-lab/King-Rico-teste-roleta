@@ -28,3 +28,16 @@
 .park-circus-stage .kr-carimbos[data-pronto] span { color: #ffdf80; }
 .kr-passe .visto .preco.libera { line-height: calc(var(--u) * 18); gap: 3px; }
 .kr-passe .visto .preco.libera b { font-size: calc(var(--u) * 16); }
+
+/* Mantém as fitas e o sorteio. A câmera e os estoques não saltam quando
+   a pessoa prefere reduzir o movimento do sistema. */
+@media (prefers-reduced-motion: reduce) {
+  .park-circus-scene .park-circus-stage.tr-aberta:has(.kr-wheel) {
+    --tr-z: 1;
+    --tr-m: 1;
+    --tr-gx: 0px;
+    --tr-gy: 0px;
+    --tr-gira: 0deg;
+    --tr-rei: 0px;
+  }
+}
