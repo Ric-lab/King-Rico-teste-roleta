@@ -25,6 +25,10 @@ if (!document.getElementById('king-rico-menu-style')) {
     .kr-menu-arrow{font-size:26px;font-weight:800;color:#ffd257}
     .kr-menu-app-button{width:100%;border:0;background:transparent;text-align:left}
     .kr-menu-app-help{margin:0;padding:12px 0;font-size:17px;line-height:1.5;color:#fff3c4}
+    .kr-menu-receipt{margin:8px 18px 12px;padding:12px 14px;border-radius:14px;background:#1b0739;border:1px solid #ffd25770}
+    .kr-menu-receipt h3{font-size:17px;line-height:1.25;color:#ffdf86;margin:0 0 7px}
+    .kr-menu-receipt div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums}
+    .kr-menu-receipt strong{color:#fff}
     .kr-menu-progress{padding:14px 18px;background:#0004}
     .kr-menu-progress h3{margin:0 0 7px;font-size:19px;font-weight:800;color:#fff3c4}
     .kr-menu-progress p{margin:6px 0;font-size:16px;line-height:1.45;color:#dcc2f0}
@@ -43,7 +47,7 @@ function MenuButton({onClick,style,hidden,disabled,onPointerDown,onPointerUp}) {
     onPointerLeave:onPointerUp,onPointerCancel:onPointerUp});
 }
 
-function MenuPanel({open,onClose,onPaytable,onNewRound,newRoundLabel='Nova cartela',screen,details,sfxLvl=2,vibLvl=2,onSfx,onVib,musLvl=1,onMus}) {
+function MenuPanel({open,onClose,onPaytable,onNewRound,newRoundLabel='Nova cartela',screen,details,receipt,sfxLvl=2,vibLvl=2,onSfx,onVib,musLvl=1,onMus}) {
   const cloud=window.KingRicoCloud;
   const localPreview=cloud?.uid==='park-preview';
   const [player,setPlayer]=React.useState(cloud?.player);
@@ -97,6 +101,10 @@ function MenuPanel({open,onClose,onPaytable,onNewRound,newRoundLabel='Nova carte
         window.KingRicoPreviewVersion && h('small',{className:'kr-preview-version',style:{color:'#ffdf86',fontSize:18,fontWeight:800,marginLeft:10,marginRight:'auto',whiteSpace:'nowrap'}},window.KingRicoPreviewVersion),
         h('button',{type:'button',className:'kr-menu-close','aria-label':'Fechar menu',onClick:onClose},'✕')),
       h('p',{className:'kr-menu-screen'},screen),
+      receipt && h('section',{className:'kr-menu-receipt','aria-label':'Último giro'},
+        h('h3',null,'Último giro em moedas'),
+        h('div',null,'Custo',h('strong',null,receipt.cost.toLocaleString('pt-BR'))),
+        h('div',null,'Variação do saldo',h('strong',null,receipt.change.toLocaleString('pt-BR',{signDisplay:'exceptZero'})))),
       h('div',{className:'kr-menu-controls'},
         appState && (appState.fullscreen || !appState.displayFullscreen) && appButton(appState.fullscreen?'Sair da tela cheia':'Tela cheia','⛶',app.toggleFullscreen),
         appState && !appState.installed && appState.canInstall !== false && appButton('Instalar no celular','↓',app.install),
