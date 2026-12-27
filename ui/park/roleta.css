@@ -90,3 +90,25 @@
     to { opacity: 1; }
   }
 }
+
+/* Reserva 5 px de tela nas nove casas, mesmo com a câmera em repouso.
+   O raio útil sem zoom é 169 unidades do palco. A folga adicional cobre
+   o arredondamento de subpixels. O aro e as divisas não mudam de escala. */
+.park-circus-stage:has(.kr-wheel) .park-cabinet-body {
+  --tr-margem: 5;
+  --tr-grade: calc(1 - (var(--tr-margem) + .75) / 169 / var(--park-view-scale, 1));
+}
+.park-circus-stage:has(.kr-wheel) :is(.park-reels, .park-reel-effects, .kr-front) {
+  scale: var(--tr-grade);
+  /* Centro da janela (474,6) menos a origem da transformação (219,5). */
+  translate: 0 calc(255.1px * (1 - var(--tr-grade)));
+}
+/* As fitas em trânsito continuam entrando pela borda original. */
+.park-circus-stage:has(.kr-wheel) .park-cabinet-body :is(.park-reels, .park-reel-effects) {
+  clip-path: ellipse(calc(284.6px / var(--tr-grade)) calc(289.6px / var(--tr-grade)) at 227px 475.5px);
+}
+/* A cópia sobre a trinca usa o mesmo recuo da etiqueta da casa. */
+.park-circus-stage:has(.kr-wheel) .kr-front .kr-tag {
+  margin-left: -15px;
+  transform: translate(-100%, 10px);
+}
