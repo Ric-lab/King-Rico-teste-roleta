@@ -115,6 +115,16 @@ class Component extends DCLogic {
       if (u >= 1.1) return this.pose(t, u - 1.1, 'idle');
       const h = Math.sin(Math.min(1, u / .5) * Math.PI);
       f = u > .16 && u < .62 ? 'wink' : 'master'; y = 4 * h; r = 1.2 * h; sy = 1 - .014 * h; sx = 1 + .012 * h;
+    } else if (m === 'assente') {
+      // Devolveu parte, depois de prêmio: aprova duas vezes com a cabeça, sem o sorriso aberto da vitória.
+      if (u >= 1.15) return this.pose(t, u - 1.15, 'idle');
+      const h = u < .9 ? Math.abs(Math.sin(u / .45 * Math.PI)) : 0;
+      f = u > .38 && u < .52 ? 'blink' : 'master'; y = 6 * h; sy = 1 - .016 * h; sx = 1 + .013 * h;
+    } else if (m === 'olha') {
+      // Olha para a slot, demora um pouco e pisca.
+      if (u >= 1.4) return this.pose(t, u - 1.4, 'idle');
+      const h = Math.sin(Math.min(1, u / .95) * Math.PI);
+      f = u < .95 ? 'look' : u < 1.32 ? 'wink' : 'master'; y = 5 * h; r = -2.2 * h; sy = 1 - .014 * h; sx = 1 + .012 * h;
     } else if (m === 'sad') {
       if (u >= .56) return this.pose(t, u - .56, 'idle');
       f = 'sad'; const h = Math.sin(u / .56 * Math.PI);
