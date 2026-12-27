@@ -1,22 +1,22 @@
 {
   "common": [
-    "assets/stage-lit.webp",
+    
     "assets/symbols/sym-coin.webp"
   ],
   "circus": [
     "assets/machine/base-controls-v4.svg",
-    "assets/machine/gauge-v2.webp",
+    
     "assets/machine/prize-v2.webp",
-    "assets/machine/reel-paper-v2.webp",
-    "assets/machine/reel-frame-v1.webp",
-    "assets/scenes/circus-garden-lawn-v2.webp",
-    "assets/stage-off6.webp",
+    
+    
+    "assets/scenes/roda-circus.webp","assets/scenes/roda-horse.webp","assets/scenes/roda-carousel.webp","assets/scenes/roda-cover-circus.webp","assets/scenes/roda-sparks.webp",
+    
     "assets/symbols-v7.webp",
-    "assets/reel-strip.webp",
-    "assets/reel-strip-blur.webp",
-    "assets/fx/machine-front5.webp",
-    "assets/fx/machine-front6-off.webp",
-    "assets/symbols/sym-candy.webp",
+    
+    
+    
+    
+    
     "assets/king-rico/violet-v4/blink.webp",
     "assets/king-rico/violet-v4/cheer.webp",
     "assets/king-rico/violet-v4/cheerFall.webp",

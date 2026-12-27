@@ -12,11 +12,14 @@
   const message=screen.querySelector('[data-boot-message]');
   const art=JSON.parse(document.getElementById('kr-essential-art')?.textContent||'[]');
   const loadImage=src=>new Promise((resolve,reject)=>{
-    const img=new Image(),deadline=setTimeout(()=>reject(new Error('Image timeout')),15000);
+    const img=new Image(),deadline=setTimeout(()=>reject(new Error('Image timeout')),90000);
     img.onload=async()=>{try{await img.decode();clearTimeout(deadline);resolve();}catch(e){clearTimeout(deadline);reject(e);}};
     img.onerror=()=>{clearTimeout(deadline);reject(new Error('Image missing'));};img.src=src;
   });
-  Promise.all([...art.map(loadImage),document.fonts.load('800 19px "Baloo 2"')]).then(()=>{artReady=true;check();}).catch(()=>{
+  const doParque=/\/roda-(circus|horse|carousel|cover-circus|sparks)/,parque=art.filter(src=>doParque.test(src));let cena=parque;
+  try{cena=JSON.parse(localStorage.getItem('kingRico.teste.cena'))||parque;}catch{}
+  setTimeout(()=>cena.slice(1).forEach(src=>{new Image().src=src;}));
+  Promise.all([...art.filter(src=>!doParque.test(src)).map(loadImage),loadImage(cena[0]).catch(()=>loadImage(parque[0])),document.fonts.load('800 19px "Baloo 2"')]).then(()=>{artReady=true;check();}).catch(()=>{
     artFailed=true;message.textContent='Não foi possível carregar as imagens do jogo.';retry.hidden=false;if(!screen.hidden)retry.focus();check();
   });
   const shown=selector=>{
