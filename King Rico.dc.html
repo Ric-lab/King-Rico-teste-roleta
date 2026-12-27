@@ -125,6 +125,22 @@ class Component extends DCLogic {
       if (u >= 1.4) return this.pose(t, u - 1.4, 'idle');
       const h = Math.sin(Math.min(1, u / .95) * Math.PI);
       f = u < .95 ? 'look' : u < 1.32 ? 'wink' : 'master'; y = 5 * h; r = -2.2 * h; sy = 1 - .014 * h; sx = 1 + .012 * h;
+    } else if (m === 'ombro') {
+      // Primeiro giro sem prêmio: dá de ombros, fecha os olhos um instante e volta.
+      if (u >= .95) return this.pose(t, u - .95, 'idle');
+      const h = Math.sin(Math.min(1, u / .7) * Math.PI);
+      f = u > .20 && u < .46 ? 'blink' : 'master'; y = -7 * h; r = 1.6 * h; sy = 1 + .018 * h; sx = 1 - .012 * h;
+    } else if (m === 'nega') {
+      // Primeiro giro sem prêmio: balança a cabeça de um lado ao outro e termina com uma piscada.
+      if (u >= 1.2) return this.pose(t, u - 1.2, 'idle');
+      const h = Math.sin(Math.min(1, u / .8) * Math.PI);
+      f = u < .72 ? 'sad' : u < 1.08 ? 'wink' : 'master'; y = 4 * h; r = 2.6 * h * Math.sin(u / .8 * Math.PI * 4); sy = 1 - .01 * h;
+    } else if (m === 'anima') {
+      // Sem prêmio: olha para a slot e dá um pulinho de punho erguido, para o próximo.
+      if (u >= 1.35) return this.pose(t, u - 1.35, 'idle');
+      if (u < .42) { const h = Math.sin(u / .42 * Math.PI / 2); f = 'look'; y = 5 * h; sy = 1 - .018 * h; sx = 1 + .014 * h; }
+      else if (u < .92) { const p = (u - .42) / .5, arc = Math.sin(Math.min(1, p / .74) * Math.PI); f = p < .8 ? 'cheerRise' : 'happy'; y = 3 - 14 * arc; r = 1.4 * arc; sx = 1 - .014 * arc; sy = 1 + .018 * arc; }
+      else f = u < 1.22 ? 'wink' : 'master';
     } else if (m === 'sad') {
       if (u >= .56) return this.pose(t, u - .56, 'idle');
       f = 'sad'; const h = Math.sin(u / .56 * Math.PI);
