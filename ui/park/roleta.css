@@ -41,3 +41,55 @@
     --tr-rei: 0px;
   }
 }
+
+/* O giro usa todo o espaço entre a slot e as laterais da tela.
+   Os pulsos extras de escala dos rolos invadiriam a faixa dos números. */
+@media (prefers-reduced-motion: no-preference) {
+  .park-circus-stage.tr-aberta:not(.kr-trio-zoom, [data-camera="prize"]) :is(.kr-wheel, .kr-cabinet-impact) {
+    transform: none !important;
+  }
+  .park-circus-stage.tr-aberta:has(.park-wheel-machine.is-spinning) .park-cabinet-body {
+    --tr-m: 1.109;
+    --tr-avanca: .34s ease-in-out .09s !important;
+  }
+  .park-circus-stage.tr-aberta:has(.park-wheel .is-drawn) .park-cabinet-body {
+    --tr-avanca: .26s ease-out !important;
+  }
+
+  /* O filete dourado fica mais fino durante o giro, sem encolher a
+     janela das fitas. As medidas dos círculos usam o viewBox de 332. */
+  .park-circus-stage:has(.park-wheel-machine.is-spinning) .tr-aro > circle[stroke] {
+    r: 167.3px;
+    stroke-width: 2.8px;
+  }
+  .park-circus-stage:has(.park-wheel-machine.is-spinning) .tr-aro > circle[stroke]:last-child {
+    stroke-width: 1.8px;
+  }
+  .park-circus-stage:has(.park-wheel-machine.is-spinning) .tr-placa {
+    scale: .985;
+    box-shadow: 0 0 4px #2a0a3c90;
+  }
+  .tr-aro > circle[stroke] { transition: r .16s, stroke-width .16s; }
+  .tr-placa { transition: scale .16s, box-shadow .16s; }
+
+  /* Cada número se afasta do centro pelo próprio raio antes de a slot
+     abrir. Na volta esperamos a borda recuar, inclusive no sorteado. */
+  .kr-wheel.kr-wheel .park-wheel > span:not(.is-drawn) > b {
+    transition: scale .22s ease .12s, translate .22s ease .12s;
+  }
+  .park-circus-stage.tr-aberta:not(:has(.park-wheel .is-drawn)) .kr-wheel .park-wheel > span > b {
+    scale: .64;
+    translate: 0 -6.4px;
+    transition: scale .22s ease-out, translate .22s ease-out;
+  }
+  .kr-wheel.kr-wheel .park-wheel .is-drawn:not(.is-winning) > b {
+    animation: trRevela .55s ease-out;
+    transition: none;
+  }
+  @keyframes trRevela {
+    0%, 18% { scale: .64; translate: 0 -6.4px; }
+    56% { scale: 1.22; translate: 0 0; }
+    78% { scale: 1.04; }
+    100% { scale: 1.1; }
+  }
+}
