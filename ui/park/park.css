@@ -95,8 +95,6 @@
 [data-park-tony="true"],.park-tape-symbol.is-tony{background-image:url('../../assets/symbols/roda-tony-5b60e4.webp')!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important}
 .park-tony-scene{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden}
 .park-tony-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.park-tony-lines polyline{fill:none;stroke:#ed3041;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #ffb3a5)}
-.park-tony-lines ellipse{fill:#ff354410;stroke:#e82839;stroke-width:3;filter:drop-shadow(0 0 3px #ffb3a5)}
 .park-tony-veil{position:absolute;inset:0;opacity:0;background:#ff45187a;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:opacity .16s ease-out}
 .park-tony-claws{position:absolute;left:10%;top:40%;width:80%;height:30%;transform:rotate(-24deg)}
 .park-tony-claws[data-strike="1"]{left:6%;top:44%;transform:rotate(20deg)}
@@ -141,7 +139,7 @@
 @keyframes parkCloverBurst{0%{opacity:0;transform:scale(.5) rotate(0)}35%{opacity:1;transform:scale(1.15) rotate(20deg)}100%{opacity:0;transform:scale(1.45) rotate(45deg)}}
 
 @media(prefers-reduced-motion:reduce){.park-clover-burst{animation:none}}
-.park-defense-line{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ff3c50;stroke-width:4;filter:drop-shadow(0 0 6px #ff223388);transition:opacity .18s}
+.park-defense-line{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 3px #b0003d80);transition:opacity .18s}
 
 .park-free-clover-flight{position:fixed;left:0;top:0;width:56px;height:56px;object-fit:contain;opacity:0;pointer-events:none;z-index:8001;filter:drop-shadow(0 0 9px #ffd85d);will-change:transform,opacity}
 
