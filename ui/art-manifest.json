@@ -38,16 +38,15 @@
     "assets/machine/goodluck-bolt-3.webp",
     "assets/machine/meter-bolt-rainbow-v1.webp",
     "assets/symbols/roda-escudo.webp",
-    "assets/machine/spin-base-aaa-v1.svg",
-    "assets/machine/spin-base-sure.svg",
-    "assets/machine/spin-base-sure-on.svg",
-    "assets/machine/spin-side-violet-v1.svg",
-    "assets/machine/spin-cap-violet-v1.svg",
-    "assets/machine/bet-key-left-base-v7.svg",
-    "assets/machine/bet-key-left-side-v7.svg",
-    "assets/machine/bet-key-left-cap-v7.svg",
-    "assets/machine/bet-key-right-base-v7.svg",
-    "assets/machine/bet-key-right-side-v7.svg",
-    "assets/machine/bet-key-right-cap-v7.svg"
+    "assets/machine/roda-bt-aro.svg",
+    "assets/machine/roda-bt-base.svg",
+    "assets/machine/roda-bt-lado.svg",
+    "assets/machine/roda-bt-mais.svg",
+    "assets/machine/roda-bt-menos.svg",
+    "assets/machine/roda-bt-tampa.svg",
+    "assets/machine/roda-bt-trilho-on.svg",
+    "assets/machine/roda-bt-trilho.svg",
+    "assets/machine/roda-bt-vidro.svg",
+    "assets/machine/roda-visor.svg"
   ]
 }

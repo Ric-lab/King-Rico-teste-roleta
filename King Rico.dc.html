@@ -48,6 +48,11 @@ class Component extends DCLogic {
     this.mt = performance.now(); this._active = this.props.mood || 'idle';
     const stage = this.rStage.current;
     this._frames = {};
+    this._stageScale = (stage.clientWidth || 512) / 512;
+    this._sizeObserver = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width) this._stageScale = entry.contentRect.width / 512;
+    });
+    this._sizeObserver.observe(stage);
     stage.querySelectorAll('[data-f]').forEach(img => {
       const src = img.getAttribute('src');
       if (window.__fcAsset) img.src = window.__fcAsset(src) || src;
@@ -55,7 +60,7 @@ class Component extends DCLogic {
       img.decode?.().catch(() => {});
     });
     this._body = stage.querySelector('[data-k="body"]');
-    this._api = { tom: { forca: 1, sorri: false }, play: m => this.play(m), reelStop: column => {
+    this._api = { tom: { forca: 1, sorri: false, ginga: 0, bis: false }, play: m => this.play(m), reelStop: column => {
       if (this.mood() === "root") this._stop = {column, at:performance.now()};
     } }; window.KingRico = this._api;
     this._visibility = () => { this._last = performance.now(); if (this.mood() === 'idle') this.mt = this._last; };
@@ -65,6 +70,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     cancelAnimationFrame(this.raf);
+    this._sizeObserver?.disconnect();
     document.removeEventListener('visibilitychange', this._visibility);
     if (window.KingRico === this._api) delete window.KingRico;
   }
@@ -72,11 +78,15 @@ class Component extends DCLogic {
     if ((pp.mood !== this.props.mood || pp.moodKey !== this.props.moodKey) && this.props.mood) this.play(this.props.mood);
   }
   mood() { return this._active || this.props.mood || 'idle'; }
-  play(m) { this._stop = null; this._active = m; this.mt = performance.now(); }
+  play(m) {
+    if (m === 'idle' && this._api?.tom.bis && ['cheer','dance'].includes(this._active) && performance.now() - this.mt < 2450) { this._bis = true; return; }
+    this._bis = false; this._stop = null; this._active = m; this.mt = performance.now();
+  }
   pose(t, u, m) {
     let f = 'master', y = 0, r = 0, sx = 1, sy = 1;
     if (m === 'idle') {
       if (this._api?.tom.sorri) f = 'happy';
+      if (this._api?.tom.ginga) { const h = Math.min(1, u / .8), w = Math.sin(u * 3.1); r = 1.7 * h * w; y = -2.8 * h * Math.abs(w); }
       // Two normal blinks, then a gentle one-eye wink.
       const p = u % 4.8, cycle = Math.floor(u / 4.8);
       if (p > 4.55 && p < (cycle % 3 === 2 ? 4.75 : 4.69)) f = cycle % 3 === 2 ? 'wink' : 'blink';
@@ -167,6 +177,7 @@ class Component extends DCLogic {
   }
   frame(now) {
     const stage = this.rStage.current; if (!stage || !this._frames) return;
+    if (this._bis && now - this.mt >= 2500) this.play('idle');
     const m = this.mood(), u = Math.max(0,(now-this.mt)/1000), q = this.pose(now/1000,u,m), forca = this._api.tom.forca; q.y *= forca; q.r *= forca;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) { q.y = 0; q.r = 0; q.sx = 1; q.sy = 1; }
@@ -183,7 +194,7 @@ class Component extends DCLogic {
         if (old && old!==next) {
           const eyelid = ['blink','wink'].includes(q.f) || ['blink','wink'].includes(this._cur);
           old.style.zIndex='2'; old.style.transition='opacity '+(reduced ? 0 : eyelid ? 28 : 55)+'ms ease-in-out';
-          void old.offsetWidth; old.style.opacity='0';
+          old.style.opacity='0';
         }
         this._cur=q.f; this._visible=next;
       }
@@ -192,10 +203,12 @@ class Component extends DCLogic {
     const smooth=this._smooth || (this._smooth={y:0,r:0,sx:1,sy:1}), a=1-Math.exp(-dt*18);
     smooth.y+=(q.y-smooth.y)*a; smooth.r+=(q.r-smooth.r)*a;
     smooth.sx+=(q.sx-smooth.sx)*a; smooth.sy+=(q.sy-smooth.sy)*a;
-    const k=(stage.clientWidth || 512)/512;
+    const k=this._stageScale;
     this._body.style.transformOrigin='50% 92%';
     this._body.style.transform=`translateY(${smooth.y*k}px) rotate(${smooth.r}deg) scale(${smooth.sx.toFixed(4)},${smooth.sy.toFixed(4)})`;
-    stage.dataset.kingReaction=m; stage.dataset.kingPose=this._cur || 'master';
+    if (stage.dataset.kingReaction !== m) stage.dataset.kingReaction=m;
+    const pose=this._cur || 'master';
+    if (stage.dataset.kingPose !== pose) stage.dataset.kingPose=pose;
   }
   renderVals() {
     const sources=Object.fromEntries(['master','blink','wink','look','happy','sad'].map(f=>[f+'Src','assets/king-rico/violet-v4/'+f+'.webp']));

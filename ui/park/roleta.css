@@ -94,7 +94,7 @@
   position: absolute;
   inset: 3px;
   border-radius: 16px;
-  background: var(--pedra) url('../../assets/machine/roda-visor.svg?v=449576a2e39a') center/100% 100% no-repeat;
+  background: var(--pedra) url('../../assets/machine/roda-visor-02face.svg') center/100% 100% no-repeat;
   box-shadow: 0 0 0 1px #682005, inset 0 1px 2px #fff6, inset 0 -1px 2px #28003288;
   transition: background-color .23s ease-out;
 }
@@ -145,15 +145,15 @@
 .park-circus-stage:has(.kr-wheel):has(.kr-sure) [data-spin-btn][data-spin-btn] .park-spin-rim::before,
 .park-circus-stage:has(.kr-wheel):has(.kr-sure) [data-spin-btn][data-spin-btn] .park-spin-rim::after {
   inset: 44px -26px -37px;
-  background: url('../../assets/machine/roda-bt-trilho.svg?v=79da8362c2ca') center/100% 100% no-repeat,
-              url('../../assets/machine/roda-bt-base.svg?v=0e37b5305759') center/100% 100% no-repeat;
+  background: url('../../assets/machine/roda-bt-trilho-601363.svg') center/100% 100% no-repeat,
+              url('../../assets/machine/roda-bt-base-54aabe.svg') center/100% 100% no-repeat;
 }
 .park-circus-stage:has(.kr-wheel):has(.kr-sure) [data-spin-btn][data-spin-btn] .park-spin-rim::after {
-  background-image: url('../../assets/machine/roda-bt-trilho-on.svg?v=a9102f7b2d07');
+  background-image: url('../../assets/machine/roda-bt-trilho-on-a881dd.svg');
 }
 .park-circus-stage:has(.kr-wheel) [data-spin-btn] {
-  --kr-top: url('../../assets/machine/roda-bt-tampa.svg?v=19071e8de880');
-  --kr-side: url('../../assets/machine/roda-bt-lado.svg?v=9b2482c9219a');
+  --kr-top: url('../../assets/machine/roda-bt-tampa-db1a1e.svg');
+  --kr-side: url('../../assets/machine/roda-bt-lado-453e1c.svg');
 }
 .park-circus-stage:has(.kr-wheel) [data-spin-btn][data-spin-btn] :is(.park-spin-edge, .park-spin-side-wash) {
   background: var(--kr-side) center/100% 100% no-repeat;
@@ -199,7 +199,7 @@
   top: -8px;
   width: 160px;
   height: 154px;
-  background: url('../../assets/machine/roda-bt-aro.svg?v=6a7f0c065294') center/100% 100% no-repeat;
+  background: url('../../assets/machine/roda-bt-aro-3b1c90.svg') center/100% 100% no-repeat;
 }
 .park-circus-stage:has(.kr-wheel) .park-bet-step > .park-bet-key-edge {
   clip-path: path('M18 63H27.5A52.5 37.6 0 0 0 132.5 63H142L146 85Q145 130 80 130Q15 130 14 85Z');
@@ -210,7 +210,7 @@
   top: -4px;
   width: 116px;
   height: 100px;
-  background: url('../../assets/machine/roda-bt-vidro.svg?v=7dc5c58b2ee1') center/100% 100% no-repeat;
+  background: url('../../assets/machine/roda-bt-vidro-a3d7a8.svg') center/100% 100% no-repeat;
   z-index: 1;
 }
 .park-bet-step:not([data-teto]) .park-bet-key-face::before {
@@ -219,8 +219,8 @@
   inset: 0;
   background: var(--kr-sign) center/100% 100% no-repeat;
 }
-.park-bet-minus { --kr-sign: url('../../assets/machine/roda-bt-menos.svg?v=3b33838410ec'); }
-.park-bet-plus { --kr-sign: url('../../assets/machine/roda-bt-mais.svg?v=af576c2d6055'); }
+.park-bet-minus { --kr-sign: url('../../assets/machine/roda-bt-menos-0f8907.svg'); }
+.park-bet-plus { --kr-sign: url('../../assets/machine/roda-bt-mais-9050ae.svg'); }
 .park-circus-stage:has(.kr-wheel) .park-bet-plus[data-teto] > .park-bet-key-face {
   filter: saturate(.56) brightness(.64);
 }
