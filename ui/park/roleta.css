@@ -35,8 +35,6 @@
   transform: none !important;
   transition: scale var(--tr-anda) !important;
 }
-.tr-aro > circle[stroke] { r: 167.3px; stroke-width: 2.8px; }
-.tr-aro > circle[stroke]:last-child { stroke-width: 1.8px; }
 .tr-placa {
   scale: .985;
   box-shadow: 0 0 4px #2a0a3c90;
