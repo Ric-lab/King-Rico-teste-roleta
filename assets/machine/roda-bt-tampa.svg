@@ -4,7 +4,7 @@
    <stop stop-color="#cb5bff"/><stop offset=".23" stop-color="#ac32f4"/><stop offset=".72" stop-color="#7b0cc6"/><stop offset="1" stop-color="#59009e"/>
   </linearGradient>
   <linearGradient id="top" x1=".06" y1=".35" x2=".91" y2=".6">
-   <stop stop-color="#d275ff"/><stop offset=".16" stop-color="#fff5ff"/><stop offset=".38" stop-color="#dc8bff"/>
+   <stop stop-color="#d275ff"/><stop offset=".16" stop-color="#ffe7ff" stop-opacity=".85"/><stop offset=".38" stop-color="#dc8bff"/>
    <stop offset=".84" stop-color="#ac32f4"/><stop offset="1" stop-color="#8a0bd3"/>
   </linearGradient>
   <linearGradient id="left" x1=".45" y1="0" x2=".21" y2="1">
@@ -17,7 +17,7 @@
    <stop stop-color="#560594"/><stop offset=".48" stop-color="#8512d5"/><stop offset=".73" stop-color="#bc52fc"/><stop offset="1" stop-color="#740abb"/>
   </linearGradient>
   <radialGradient id="light" cx=".23" cy=".13" r=".44">
-   <stop stop-color="#fff5ff"/><stop offset=".3" stop-color="#fabaff" stop-opacity=".49"/><stop offset="1" stop-color="#dc8bff" stop-opacity="0"/>
+   <stop stop-color="#ffe7ff" stop-opacity=".85"/><stop offset=".3" stop-color="#fabaff" stop-opacity=".49"/><stop offset="1" stop-color="#dc8bff" stop-opacity="0"/>
   </radialGradient>
   <path id="stone" d="M72 12Q138 3 205 12Q220 14 225 28L244 83Q246 90 236 91Q138 106 41 92Q30 90 32 84L52 27Q56 14 72 12Z"/>
   <clipPath id="cut"><use href="#stone"/></clipPath>
@@ -34,10 +34,8 @@
   <path d="M80 21Q139 14 196 21L219 53 209 80Q140 90 69 81L58 53Z" fill="url(#table)"/>
   <path d="M47 30L80 21Q139 14 196 21L219 53 239 62M58 53L69 81Q140 90 209 80" fill="none" stroke="#f4adff" stroke-width="1.2" opacity=".5"/>
   <use href="#stone" fill="url(#light)"/>
-  <path d="M56 27L79 20 113 18 81 22 60 49Z" fill="#fff" opacity=".53"/>
-  <path d="M54 29L78 19.5 85 11 83 19 118 18 81 22.5 69 37 77 23Z" fill="white"/>
+  <path d="M58 26L79 20 103 18 81 22 65 40Z" fill="#fff" opacity=".32"/>
  </g>
- <path d="M39 67L53 28Q57 15 72 13Q124 6 175 10" fill="none" stroke="#ffedff" stroke-width="1.9" stroke-linecap="round"/>
  <path d="M39 91Q138 106 236 90" fill="none" stroke="#e998ff" stroke-width="1.6" opacity=".83"/>
  </g>
 </svg>

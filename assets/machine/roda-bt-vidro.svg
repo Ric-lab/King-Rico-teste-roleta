@@ -33,8 +33,7 @@
  <path d="M28 29L58 15 88 29V57L58 71 28 57Z" fill="url(#azure)"/>
  <path d="M11 43L28 29 58 15 88 29 105 43M28 29V57L58 71 88 57V29" stroke="#78faff" stroke-opacity=".48" fill="none" stroke-width=".82"/>
  <ellipse cx="58" cy="43" rx="47" ry="37.5" fill="url(#light)"/>
- <path d="M11 43L26.8 28 29 21 29.3 27.5 47 20 29.6 30 28 41 26.9 30.9Z" fill="#eeffff"/>
+ <path d="M15 39L27 28 40 23 29 30 28 35Z" fill="#eeffff" opacity=".58"/>
  <ellipse cx="58" cy="43" rx="46.6" ry="37.1" fill="none" stroke="#54dfff" stroke-width="1" opacity=".66"/>
- <path d="M12 41C14 20 36 6.5 58 6.5" stroke="#ebffff" stroke-width="1.45" fill="none" stroke-linecap="round"/>
  </g>
 </svg>
