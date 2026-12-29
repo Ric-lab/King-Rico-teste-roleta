@@ -1,23 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 143">
  <defs>
   <linearGradient id="edge">
-   <stop stop-color="#34096f"/><stop offset=".04" stop-color="#a34ced"/><stop offset=".11" stop-color="#5f0bb7"/>
-   <stop offset=".28" stop-color="#440a9a"/><stop offset=".7" stop-color="#560aa2"/><stop offset=".9" stop-color="#7318cb"/>
-   <stop offset=".96" stop-color="#aa53f8"/><stop offset="1" stop-color="#3a065b"/>
+   <stop stop-color="#330958"/><stop offset=".05" stop-color="#9f2ff1"/><stop offset=".16" stop-color="#6404b5"/>
+   <stop offset=".42" stop-color="#540098"/><stop offset=".76" stop-color="#790bc6"/>
+   <stop offset=".96" stop-color="#4a0088"/><stop offset="1" stop-color="#2d005d"/>
   </linearGradient>
-  <radialGradient id="pink" cx=".5" cy="1.2" r=".82">
-   <stop stop-color="#ffb1ff"/><stop offset=".34" stop-color="#ff34ec"/><stop offset="1" stop-color="#c000da" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="rim" x2="0" y2="1">
-   <stop stop-color="#330953" stop-opacity=".8"/><stop offset=".45" stop-color="#501286" stop-opacity="0"/>
-   <stop offset=".95" stop-color="#ff95fa" stop-opacity=".2"/><stop offset="1" stop-color="#fe99ff"/>
+  <linearGradient id="shade" x2="0" y2="1">
+   <stop stop-color="#250140"/><stop offset=".45" stop-color="#360856" stop-opacity=".54"/>
+   <stop offset=".83" stop-color="#680daa" stop-opacity=".1"/><stop offset="1" stop-color="#bd59fa" stop-opacity=".52"/>
   </linearGradient>
-  <path id="side" d="M28 84Q137 103 248 83L253 130Q139 149 25 131Z"/>
+  <path id="wall" d="M28 84Q137 103 248 83L253 130Q139 149 25 131Z"/>
  </defs>
- <use href="#side" fill="url(#edge)" stroke="#370744" stroke-width="2.2"/>
- <use href="#side" fill="url(#pink)"/>
- <use href="#side" fill="url(#rim)"/>
- <path fill="#f9acff" opacity=".25" d="M50 95L72 97 54 134 42 132ZM78 97L84 97 65 134 61 134ZM218 96L231 94 219 134 213 135Z"/>
- <path d="M31 95L29 125Q29 129 36 129M244 94L248 125" stroke="#ef89ff" fill="none" stroke-width="2.5" stroke-linecap="round"/>
- <path d="M28 129Q140 147 249 128" stroke="#ff94fc" stroke-width="2.5" fill="none"/>
+ <use href="#wall" fill="url(#edge)" stroke="#330647" stroke-width="2.2"/>
+ <path d="M29 91L65 94 58 135 27 130Z" fill="#b461ff" opacity=".31"/>
+ <path d="M215 95L248 90 251 129 220 134Z" fill="#31086d" opacity=".43"/>
+ <use href="#wall" fill="url(#shade)"/>
+ <path d="M30 129Q140 146 248 128" stroke="#e884ff" stroke-width="1.6" fill="none" opacity=".77"/>
 </svg>

@@ -13,11 +13,11 @@
  </defs>
  <ellipse cx="66" cy="86" rx="80" ry="50" fill="url(#shadow)"/>
  <path d="M4 55L128 55 131 76C131 102 101 117 66 117S1 102 1 76Z" fill="url(#gold)" stroke="#782809" stroke-width="2"/>
- <path d="M14 72L31 84 23 103 9 91ZM36 85L41 88 32 108 28 106ZM105 85L117 73 108 104 99 108Z" fill="#fff9a8" opacity=".55"/>
+ <path d="M14 72L31 84 23 103 9 91ZM36 85L41 88 32 108 28 106ZM105 85L117 73 108 104 99 108Z" fill="#fff9a8" opacity=".26"/>
  <path d="M3 77C6 126 124 127 129 77" fill="none" stroke="#ffde46" stroke-width="2.2"/>
  <ellipse cx="66" cy="58" rx="62" ry="44" fill="#b34b00" stroke="#932d00" stroke-width="1.7"/>
  <ellipse cx="66" cy="55" rx="62" ry="44" fill="url(#rim)" stroke="#ffe27d" stroke-width="1.6"/>
- <path d="M6 55C6 99 103 115 124 63" stroke="white" stroke-width="1.6" fill="none" opacity=".92"/>
+ <path d="M6 55C6 99 103 115 124 63" stroke="#fff9ad" stroke-width="1.6" fill="none" opacity=".92"/>
  <path d="M9 62L21 70 32 91 19 84ZM108 74L125 51 119 72 105 86Z" fill="#fff6a5"/>
  <ellipse cx="66" cy="55" rx="53.5" ry="38.4" fill="#78300f"/>
  <ellipse cx="66" cy="55" rx="52.5" ry="37.6" fill="#180e42"/>

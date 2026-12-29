@@ -16,8 +16,8 @@
  <ellipse cx="138" cy="173" rx="160" ry="36" fill="url(#shadow)"/>
  <path d="M35 78Q138 60 242 78L260 121Q262 130 269 152L275 171Q278 183 265 185Q139 201 12 185Q0 183 2 171L8 152Q15 130 17 121Z" fill="url(#gold)" stroke="#792406" stroke-width="2.2"/>
  <path d="M34 83H243L271 167Q274 175 264 176Q138 193 12 176Q4 175 6 167Z" fill="url(#rim)" stroke="#ffea71" stroke-width="2"/>
- <path d="M23 123L46 130 23 177 9 175ZM50 132L55 133 32 179 28 178ZM248 128L261 137 245 177 233 180Z" fill="#ffffac" opacity=".52"/>
- <path d="M9 160L18 131Q20 125 26 126Q138 144 250 126Q257 125 259 131L268 160" fill="none" stroke="#fffad6" stroke-width="3" stroke-linecap="round"/>
+ <path d="M23 123L46 130 23 177 9 175ZM50 132L55 133 32 179 28 178ZM248 128L261 137 245 177 233 180Z" fill="#ffffac" opacity=".26"/>
+ <path d="M9 160L18 131Q20 125 26 126Q138 144 250 126Q257 125 259 131L268 160" fill="none" stroke="#fff3a6" stroke-width="3" stroke-linecap="round"/>
  <path d="M40 75L237 75 255 124Q255 130 249 131Q136 147 27 131Q20 130 22 124Z" fill="#350b41" stroke="#bc5500" stroke-width="2"/>
  <path d="M14 176Q140 192 263 176" stroke="#fff4ac" stroke-width="2" fill="none"/>
 </svg>

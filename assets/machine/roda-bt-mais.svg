@@ -1,13 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 100">
  <defs>
-  <filter id="wide" x="-1" y="-3" width="3" height="7"><feGaussianBlur stdDeviation="6"/></filter>
-  <filter id="tight" x="-.5" y="-1" width="2" height="3"><feGaussianBlur stdDeviation="2"/></filter>
-  <g id="sign">
-   <rect x="38" y="37" width="40" height="11" rx="3.5"/>
-   <rect x="52" y="25" width="12" height="35" rx="3.5"/>
-  </g>
+  <linearGradient id="ivory" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".47" stop-color="#fff"/><stop offset=".83" stop-color="#fff1bd"/><stop offset="1" stop-color="#ffda58"/>
+  </linearGradient>
+  <path id="mark" d="M42 37H52V29Q52 24 57 24H59Q64 24 64 29V37H74Q79 37 79 42V43Q79 48 74 48H64V56Q64 61 59 61H57Q52 61 52 56V48H42Q37 48 37 43V42Q37 37 42 37Z"/>
  </defs>
- <use href="#sign" fill="#24eaff" stroke="#04eeff" stroke-width="6" filter="url(#wide)"/>
- <use href="#sign" fill="#bfffff" stroke="#a3fdff" stroke-width="2" filter="url(#tight)"/>
- <use href="#sign" fill="#fcffff"/>
+ <use href="#mark" y="1.25" stroke="#421334" stroke-width="4.1" fill="#310f39"/>
+ <use href="#mark" stroke="#52132b" stroke-width="3.8" fill="url(#ivory)" paint-order="stroke"/>
 </svg>
