@@ -49,7 +49,7 @@
 <script defer src="./runtime/react.js?v=aa77ae4c49f5" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script defer src="./runtime/react-dom.js?v=feb8ddc9d056" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
 <script defer src="./cloud/firebase-config.js?v=8a25ae73cca8"></script>
-<script defer src="./cloud/client.js?v=65d39969574a"></script>
+<script defer src="./cloud/client.js?v=9b1ce0e4114c"></script>
 <link rel="stylesheet" href="./ui/park/park.css?v=987ce3b26a91"><link rel="stylesheet" href="./ui/park/daily-reward.css?v=0074177c20e6">
 <link rel="stylesheet" href="./ui/park/cabinet.css?v=d0e374e35728">
 <link rel="stylesheet" href="./ui/header.css?v=692430a89797">
@@ -1242,7 +1242,7 @@ class Component extends DCLogic {
     this.setState({
       peaches: pc,
       spinning: false, winCalm: false, lineGone: false, winCells: got ? res.cells.concat(res.peach) : res.cells, winLines: res.lines, winAmount: res.win, winDim: res.win > 0,
-      cameraBig: big, coins: big, shake: big ? 'fcShake .5s ease-in-out 2' : 'none',
+      cameraBig: big, coins: false, shake: 'none',
       balance: Math.round((this.balance() + res.win) * 100) / 100, balPending: Math.round(((this.state.balPending || 0) + res.win) * 100) / 100,
     });
     if (res.win > 0 && !this._festa?.quieta()) { if(!got)this.sfxWin(big); if (big&&!got) this.sfxCoins(); this.hap(res.full ? 'jackpot' : big ? 'winBig' : res.win >= bet * 4 ? 'winMid' : 'win'); this.later(() => this.lightsFlash(big || res.win >= bet * 4), 120); }
@@ -1313,82 +1313,23 @@ class Component extends DCLogic {
     return this.effectBox(document.querySelector('.park-circus-stage .park-reel-frame')) || { x: 28, y: 212, width: 398, height: 396 };
   }
   spinFx(late) {
-    const rim = document.querySelector('.park-circus-stage .park-reel-frame');
-    const layer = this.fxRef.current;
-    if (!rim?.animate || !layer) return;
-    const frame = this.reelFrameBox(), D = late ? 0 : 280;
-    const button = this.effectBox(document.querySelector('.park-circus-stage .park-spin-face'));
-    if (!button) return;
-    const originX = button.x + button.width/2, originY = button.y + button.height/2;
-    const frameKey = frame.width.toFixed(2) + ':' + frame.height.toFixed(2);
-    if (this._pulse && (this._pulse.frameKey !== frameKey || this._pulse.host.parentNode !== rim)) {
-      this._pulse.host.remove();
-      this._pulse.launch.remove();
-      this._pulse = null;
+    const layer = this.fxRef.current, button = this.effectBox(document.querySelector('.park-circus-stage .park-spin-face'));
+    if (!layer || !button) return;
+    if (!this._pulse?.wave.isConnected) {
+      const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 256;
+      const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+      for (const [at, color] of [[0,'rgba(255,252,216,0)'],[.24,'rgba(255,248,196,0)'],[.34,'rgba(255,255,240,.92)'],[.43,'rgba(255,212,64,.55)'],[.52,'rgba(255,255,240,1)'],[.64,'rgba(255,204,48,1)'],[.80,'rgba(255,164,20,.58)'],[.94,'rgba(255,164,20,0)'],[1,'rgba(255,164,20,0)']]) g.addColorStop(at, color);
+      x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+      const wave = new Image(); wave.src = c.toDataURL('image/png'); wave.alt = ''; wave.decoding = 'sync';
+      wave.style.cssText = 'position:absolute;left:0;top:0;width:60px;height:60px;z-index:4;pointer-events:none;opacity:0;will-change:transform,opacity;backface-visibility:hidden;transform:translateZ(0)';
+      layer.append(wave); this._pulse = { wave };
     }
-    const P = this._pulse || (this._pulse = (() => {
-      const bmp = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c.toDataURL('image/png'); };
-      const wave = bmp(256, 256, (x, w) => { const g = x.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
-        g.addColorStop(0, 'rgba(255,252,216,0)'); g.addColorStop(.24, 'rgba(255,248,196,0)');
-        g.addColorStop(.34, 'rgba(255,255,240,.92)'); g.addColorStop(.43, 'rgba(255,212,64,.55)');
-        g.addColorStop(.52, 'rgba(255,255,240,1)'); g.addColorStop(.64, 'rgba(255,204,48,1)');
-        g.addColorStop(.80, 'rgba(255,164,20,.58)'); g.addColorStop(.94, 'rgba(255,164,20,0)'); g.addColorStop(1, 'rgba(255,164,20,0)');
-        x.fillStyle = g; x.fillRect(0, 0, w, w); });
-      const PAD = 34, glow = bmp(Math.ceil(frame.width + PAD * 2), Math.ceil(frame.height + PAD * 2), (x, w, h) => {
-        // Put the bright core inside the visible paper: the old outer rim was clipped by the viewport.
-        const r = frame.width / 2 - 1, X = PAD + 1, Y = PAD, W = frame.width - 2, H = frame.height;
-        for (const [width,blur,color] of [[11,26,'#ffaa14'],[7,14,'#ffcf40'],[2.5,5,'#fffce1']]) {
-          x.shadowColor=color;x.shadowBlur=blur;x.strokeStyle=color;x.lineWidth=width;
-          x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath();x.stroke();
-        }
-      });
-      const comet = bmp(64, 64, (x, w) => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-        g.addColorStop(0, '#ffffff'); g.addColorStop(.32, '#fff8c4'); g.addColorStop(.58, 'rgba(255,204,54,.95)'); g.addColorStop(.86, 'rgba(255,168,24,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
-      // The launch stays with the button. Only the frame follows the reel camera.
-      const host = document.createElement('div');
-      host.style.cssText='position:absolute;inset:-'+rim.clientTop+'px -'+rim.clientLeft+'px;pointer-events:none;z-index:4';
-      rim.append(host);
-      const launch = document.createElement('div');
-      launch.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:4';
-      layer.append(launch);
-      const img = (src, css) => { const i = new Image(); i.src = src; i.alt = ''; i.decoding = 'sync';
-        i.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;opacity:0;will-change:transform,opacity;backface-visibility:hidden;transform:translateZ(0);' + css; launch.appendChild(i); return i; };
-      const star = c0 => bmp(24, 24, x => { x.fillStyle = c0; x.beginPath(); x.moveTo(12,0); x.quadraticCurveTo(12,12,24,12); x.quadraticCurveTo(12,12,12,24); x.quadraticCurveTo(12,12,0,12); x.quadraticCurveTo(12,12,12,0); x.closePath(); x.fill(); });
-      const stars = ['#fff6c8', '#ffd257', '#ffb347', '#ffffff'].map(star);
-      const sparks = Array.from({ length: 8 }, (_, k) => { const s = 11 + (k % 3) * 4, d = img(stars[k % 4], 'width:' + s + 'px;height:' + s + 'px;'); d._s = s; return d; });
-      const halo=img(glow,'width:'+(frame.width+PAD*2)+'px;height:'+(frame.height+PAD*2)+'px;max-width:none;transform-origin:0 0;');
-      host.append(halo);
-      halo.style.transform='scale('+rim.offsetWidth/frame.width+','+rim.offsetHeight/frame.height+') translate(-'+PAD+'px,-'+PAD+'px)';
-      return {host,launch,frameKey,sparks,PAD,glow:halo,wave:img(wave,'width:60px;height:60px;'),
-        c1: img(comet, 'width:58px;height:58px;'), c2: img(comet, 'width:58px;height:58px;') };
-    })());
-    if (late === 'prebuild') { this.buildLights(); return; } // built at load so the first spin has no build/decode hitch
-    this.lightsPulse(D);
-    for (const node of [P.host,P.launch]) node.getAnimations({subtree:true}).forEach(a=>a.cancel());
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const peak=reduced ? .36 : 1;
-    P.glow.animate([{opacity:0},{opacity:peak,offset:.1},{opacity:peak*.95,offset:.58},{opacity:0}],
-      {duration:950,delay:D+34,easing:'ease-out'});
-    if (reduced) return;
-    const WX = originX - 30, WY = originY - 30, wt = s => 'translate3d(' + WX + 'px,' + WY + 'px,0) scale(' + s + ')';
-    if (!late) P.wave.animate([{ transform: wt(.4), opacity: 0 }, { transform: wt(2.4), opacity: 1, offset: .18 }, { transform: wt(9.8), opacity: 1, offset: .78 }, { transform: wt(11.8), opacity: 0 }], { duration: D + 220, easing: 'cubic-bezier(.25,.5,.35,1)', fill: 'forwards' });
-    const T = frame.y, R = frame.x + frame.width, B = frame.y + frame.height, CX = frame.x + frame.width / 2, s1 = (R - CX), s2 = (B - T), tot = s1 * 2 + s2, o1 = s1 / tot, o2 = (s1 + s2) / tot;
-    // cometas: saem do meio do botão, correm o aro dele até a ponta, sobem para o canto da moldura e dão a volta nela
-    [[P.c1, 1], [P.c2, -1]].forEach(([el, side]) => {
-      const X = v => CX + (v - CX) * side, K = (x, y, o, op) => ({ offset: o, transform: 'translate3d(' + (X(x) - 29) + 'px,' + (y - 29) + 'px,0)', opacity: op }), volta = (a, b) => Array.from({ length: 13 }, (_, n) => { const g = Math.PI * (.04 + .94 * n / 12); return K(CX + s1 * Math.sin(g), (T + B) / 2 + s1 * Math.cos(g), a + (b - a) * n / 12, 1); });
-      if (late) { el.animate([K(CX, B, 0, 0), ...volta(.04, .97), K(CX, T, 1, 0)], { duration: 520, delay: 50, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' }); return; }
-      const BY = originY, BR = button.x + button.width*.96, lead = D + 50, tt = lead + 520, f = t => t / tt;
-      el.animate([K(CX, BY, 0, 0), K(CX + 20, BY, f(30), 1), K(BR, BY, f(lead * .7), 1), ...volta(f(lead), .97), K(CX, T, 1, 0)], { duration: tt, easing: 'linear', fill: 'forwards' });
-    });
-    if (late) return;
-    const bx=originX, by=originY;
-    // sparks reuse the persistent pool (no per-spin DOM churn)
-    P.sparks.forEach((st, i) => {
-      const a = Math.PI + (i / 7) * Math.PI, r = 40 + Math.random() * 50, s = st._s, x0 = bx + (Math.random() - .5) * button.width*.8 - s / 2, y0 = by - s / 2;
-
-      const tr = (dx, dy, sc, rot) => 'translate3d(' + (x0 + dx).toFixed(1) + 'px,' + (y0 + dy).toFixed(1) + 'px,0) scale(' + sc + ') rotate(' + (rot || 0) + 'deg)';
-      st.animate([{ transform: tr(0, 0, .3), opacity: 0 }, { transform: tr(Math.cos(a) * r * .5, Math.sin(a) * r * .5, 1.1), opacity: 1, offset: .3 }, { transform: tr(Math.cos(a) * r, Math.sin(a) * r + 8, 0, 160), opacity: 0 }], { duration: 650, easing: 'ease-out', fill: 'forwards' });
-    });
+    if (late === 'prebuild') { this.buildLights(); return; } // desenhada na abertura, para o primeiro giro não travar
+    this.lightsPulse(late ? 0 : 280);
+    if (late || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const { wave } = this._pulse, X = button.x + button.width/2 - 30, Y = button.y + button.height/2 - 30, at = s => 'translate3d(' + X + 'px,' + Y + 'px,0) scale(' + s + ')';
+    wave.getAnimations().forEach(a => a.cancel());
+    wave.animate([{ transform: at(.4), opacity: 0 }, { transform: at(2.4), opacity: 1, offset: .18 }, { transform: at(9.8), opacity: 1, offset: .78 }, { transform: at(11.8), opacity: 0 }], { duration: 500, easing: 'cubic-bezier(.25,.5,.35,1)', fill: 'forwards' });
   }
   /* ---------- luzes do cenário ----------
      Em repouso: cada lâmpada tem um "abafador" (disco escuro suave) em meia luz. No giro: os abafadores saem em onda
@@ -1654,7 +1595,7 @@ class Component extends DCLogic {
     }
     this.setState({
       feature: null, featLock: false, featReady: false, locked: [], winCells: res.cells, winLines: res.lines, winAmount: res.win, winDim: true, goldGrid: !!res.full,
-      cameraBig: big, coins: big, shake: big ? 'fcShake .5s ease-in-out 2' : 'none',
+      cameraBig: big, coins: false, shake: 'none',
       balance: Math.round((this.balance() + res.win) * 100) / 100, balPending: Math.round(((this.state.balPending || 0) + res.win) * 100) / 100
     });
     if (res.win > 0) {
