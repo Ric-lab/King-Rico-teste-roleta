@@ -82,14 +82,14 @@
 .park-circus-stage:has(.kr-wheel):has(.kr-sure) [data-spin-btn][data-spin-btn] .park-spin-rim::before,
 .park-circus-stage:has(.kr-wheel):has(.kr-sure) [data-spin-btn][data-spin-btn] .park-spin-rim::after {
   inset: 44px -26px -37px;
-  background: url('../../assets/machine/roda-bt-trilho.svg?v=9d589b234764') center/100% 100% no-repeat,
+  background: url('../../assets/machine/roda-bt-trilho.svg?v=79da8362c2ca') center/100% 100% no-repeat,
               url('../../assets/machine/roda-bt-base.svg?v=0e37b5305759') center/100% 100% no-repeat;
 }
 .park-circus-stage:has(.kr-wheel):has(.kr-sure) [data-spin-btn][data-spin-btn] .park-spin-rim::after {
-  background-image: url('../../assets/machine/roda-bt-trilho-on.svg?v=a4ad681b303b');
+  background-image: url('../../assets/machine/roda-bt-trilho-on.svg?v=a9102f7b2d07');
 }
 .park-circus-stage:has(.kr-wheel) [data-spin-btn] {
-  --kr-top: url('../../assets/machine/roda-bt-tampa.svg?v=7d80c7472d01');
+  --kr-top: url('../../assets/machine/roda-bt-tampa.svg?v=961678d0a680');
   --kr-side: url('../../assets/machine/roda-bt-lado.svg?v=9b2482c9219a');
 }
 .park-circus-stage:has(.kr-wheel) [data-spin-btn][data-spin-btn] :is(.park-spin-edge, .park-spin-side-wash) {
@@ -106,15 +106,19 @@
   filter: brightness(1.13) saturate(1.03);
 }
 
-/* Marfim e sombra curta como nos multiplicadores. O preço do Sure Win usa a mesma pintura. */
+/* A luz acompanha o tamanho da aposta e o preço do Sure Win. */
 .park-circus-stage:has(.kr-wheel) [data-spin-btn][data-spin-btn] .park-spin-label {
-  --ink: #fffcee;
-  -webkit-text-stroke: .078em #52132b;
-  paint-order: stroke fill;
-  text-shadow: 0 .032em #ffbd24, 0 .063em #631733, 0 .076em .038em #2f003799;
+  --ink: #fffbff;
+  -webkit-text-stroke: .048em var(--ink);
+  text-shadow: 0 0 .045em #ffd1ff, 0 0 .13em #ff99ff, 0 0 .27em #ff4cff, 0 0 .43em #ea21ff;
 }
 .park-circus-stage:has(.kr-wheel) [data-spin-btn] .park-spin-label.park-spin-label-lit {
-  --ink: #fff;
+  --ink: white;
+  text-shadow: 0 0 .06em #fff, 0 0 .17em #ffbfff, 0 0 .36em #ff6aff;
+}
+.park-circus-stage:has(.kr-wheel) [data-spin-btn] :is(.park-spin-rim-pulse, .park-spin-hold-line) {
+  stroke: #fff0ff;
+  filter: drop-shadow(0 0 4px #f8baff) drop-shadow(0 0 8px #de57ff);
 }
 
 /* Teclas laterais. A mesma peça de ouro faz o fundo e a borda da frente.
@@ -143,7 +147,7 @@
   top: -4px;
   width: 116px;
   height: 100px;
-  background: url('../../assets/machine/roda-bt-vidro.svg?v=a5472068fe00') center/100% 100% no-repeat;
+  background: url('../../assets/machine/roda-bt-vidro.svg?v=fb5b48af0311') center/100% 100% no-repeat;
   z-index: 1;
 }
 .park-bet-step:not([data-teto]) .park-bet-key-face::before {
@@ -152,8 +156,8 @@
   inset: 0;
   background: var(--kr-sign) center/100% 100% no-repeat;
 }
-.park-bet-minus { --kr-sign: url('../../assets/machine/roda-bt-menos.svg?v=64a855f04c0c'); }
-.park-bet-plus { --kr-sign: url('../../assets/machine/roda-bt-mais.svg?v=620c841c77a4'); }
+.park-bet-minus { --kr-sign: url('../../assets/machine/roda-bt-menos.svg?v=3b33838410ec'); }
+.park-bet-plus { --kr-sign: url('../../assets/machine/roda-bt-mais.svg?v=af576c2d6055'); }
 .park-circus-stage:has(.kr-wheel) .park-bet-plus[data-teto] > .park-bet-key-face {
   filter: saturate(.56) brightness(.64);
 }

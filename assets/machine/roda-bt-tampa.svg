@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 107">
  <defs>
-  <linearGradient id="gold" x2=".26" y2="1">
-   <stop stop-color="#ffb600"/><stop offset=".16" stop-color="#fffea6"/><stop offset=".42" stop-color="#ffaf00"/>
-   <stop offset=".65" stop-color="#d55c04"/><stop offset=".9" stop-color="#ffde41"/><stop offset="1" stop-color="#f88d00"/>
-  </linearGradient>
   <linearGradient id="table" x1=".22" y1="0" x2=".68" y2="1">
    <stop stop-color="#cb5bff"/><stop offset=".23" stop-color="#ac32f4"/><stop offset=".72" stop-color="#7b0cc6"/><stop offset="1" stop-color="#59009e"/>
   </linearGradient>
@@ -26,8 +22,8 @@
   <path id="stone" d="M72 12Q138 3 205 12Q220 14 225 28L244 83Q246 90 236 91Q138 106 41 92Q30 90 32 84L52 27Q56 14 72 12Z"/>
   <clipPath id="cut"><use href="#stone"/></clipPath>
  </defs>
- <path d="M138 3Q177 3 205 8Q223 10 229 27L248 83Q251 92 237 95Q139 111 40 96Q26 94 28 84L48 26Q53 10 72 8Q107 3 138 3Z" fill="url(#gold)" stroke="#782806" stroke-width="2.4"/>
- <use href="#stone" fill="#6e07bc" stroke="#722008" stroke-width="2.4"/>
+ <g transform="translate(138 54) scale(1.04 1.08) translate(-138 -54)">
+ <use href="#stone" fill="#6e07bc" stroke="#42046f" stroke-width="2.4"/>
  <g clip-path="url(#cut)">
   <path d="M45 9L139 1 216 8 230 27 196 21Q139 14 80 21L46 33Z" fill="url(#top)"/>
   <path d="M47 30L80 21 58 53 32 67Z" fill="url(#left)"/>
@@ -41,5 +37,7 @@
   <path d="M56 27L79 20 113 18 81 22 60 49Z" fill="#fff" opacity=".53"/>
   <path d="M54 29L78 19.5 85 11 83 19 118 18 81 22.5 69 37 77 23Z" fill="white"/>
  </g>
- <path d="M37 65L50 26Q55 12 73 10Q131 2 175 7" fill="none" stroke="#fffecb" stroke-width="1.8" stroke-linecap="round"/>
+ <path d="M39 67L53 28Q57 15 72 13Q124 6 175 10" fill="none" stroke="#ffedff" stroke-width="1.9" stroke-linecap="round"/>
+ <path d="M39 91Q138 106 236 90" fill="none" stroke="#e998ff" stroke-width="1.6" opacity=".83"/>
+ </g>
 </svg>
