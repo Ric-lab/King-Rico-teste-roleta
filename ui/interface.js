@@ -47,7 +47,23 @@
   }
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>requestAnimationFrame(update));};
   const layoutObserver=new MutationObserver(schedule);
-  new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});
+  // Confetes, fitas e moedas são transitórios. Acompanhar o conteúdo do HUD
+  // e a montagem ou remoção de controles sem medir a tela a cada partícula.
+  const targets='.kr-hud-row,.kr-stepper,[data-kr-hit],[data-screen-label="Fortune Wheel"],#kr-ad-banner';
+  function affectsLayout(node){
+    return node.nodeType===1 && (node.matches(targets) || node.querySelector(targets));
+  }
+  new MutationObserver(records=>{
+    if(frame)return;
+    for(const record of records){
+      if(record.target.closest?.('.kr-hud-row') ||
+         Array.prototype.some.call(record.addedNodes,affectsLayout) ||
+         Array.prototype.some.call(record.removedNodes,affectsLayout)){
+        schedule();
+        return;
+      }
+    }
+  }).observe(document.documentElement,{childList:true,subtree:true});
   new ResizeObserver(schedule).observe(document.documentElement);
   addEventListener('park-update',schedule);
   addEventListener('resize',schedule);addEventListener('pageshow',schedule);

@@ -55,6 +55,21 @@
   if(bowed)host.classList.add('kr-bowed');
   let lastBlur=-1,lastBow=0;
   const windows=cells.map(i=>container.querySelector('[data-sym="'+i+'"]')?.parentElement).filter(Boolean);
+  // Keep the planned tape intact, but paint only the current window plus
+  // one pitch above and below. The extra rows cover the bow, blur and bounce.
+  const strip=[];
+  let firstIndex=null;
+  function showWindow(position){
+   const first=Math.floor((-position-64)/PITCH)-1;
+   if(first===firstIndex)return;
+   firstIndex=first;
+   const last=first+Math.ceil(HEIGHT/PITCH)+2;
+   for(const {index,tile,layer} of strip){
+    if(index>=first && index<=last){
+     if(!tile.parentNode)layer.append(tile);
+    }else if(tile.parentNode)tile.remove();
+   }
+  }
   let items,disposed=false;
   return {
    configure(stop){
@@ -70,14 +85,19 @@
      else if(item.symbol===12)art.classList.add('is-tony');
      else art.style.backgroundPositionX=(item.symbol/11*100)+'%';
      const fim=-Math.round(stop/PITCH);if(item.index===-1||item.index===fim-1)root.KingRicoVizinhas?.poe(tile,art,column,0);if(item.index===3||item.index===fim+3)root.KingRicoVizinhas?.poe(tile,art,column,1);
-     tile.append(art);(item.symbol===FOCUS[0] ? detail : item.symbol===FOCUS[1] ? tiger : film).append(tile);
+     tile.append(art);
+     const layer=item.symbol===FOCUS[0] ? detail : item.symbol===FOCUS[1] ? tiger : film;
+     if(bowed)strip.push({index:item.index,tile,layer});
+     else layer.append(tile);
     }
+    if(bowed)showWindow(0);
     windows.forEach(n=>n.dataset.physicalMoving='true');
    },
    draw(position,velocity=0){
     if(disposed||!items)return;
     host.dataset.phase=position.toFixed(3);tiger.style.transform=detail.style.transform=film.style.transform='translate3d(0,'+(position+64).toFixed(3)+'px,0)';
     if(bowed){
+     showWindow(position);
      const bow=bowAmount(velocity);
      if(bow!==lastBow)host.style.setProperty('--bow',bow.toFixed(3));
      lastBow=bow;
