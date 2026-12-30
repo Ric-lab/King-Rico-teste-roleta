@@ -29,13 +29,23 @@
       borda=w;
     }
     pts.push([borda,base-inicio]);
-    const lados=pts.concat(pts.slice().reverse().map(([x,y])=>[863-x,y]));
-    const escala=(base-inicio)/(fim-inicio);
+    // A quarta luz é o aro externo. O recorte termina na borda do seu brilho.
+    const altura=1376-inicio;
+    pts.push([0,base-inicio]);
+    for(let i=0;i<=16;i++){
+      const t=1-i/16;
+      pts.push([431.5*(1-t),altura-36+32*t*t+2*t**4]);
+    }
+    const lados=pts.concat(pts.slice(0,-1).reverse().map(([x,y])=>[863-x,y]));
+    const escala=altura/(fim-inicio);
     const style=palco.style;
     style.setProperty('--paisagem','url("' + new URL(arte,document.baseURI).href + '")');
     style.setProperty('--corte','polygon('+lados.map(([x,y])=>x+'px '+y+'px').join(',')+')');
     style.setProperty('--inicio',inicio+'px');
-    style.setProperty('--altura',(base-inicio)+'px');
+    style.setProperty('--altura',altura+'px');
+    style.setProperty('--pe',(base-inicio)+'px');
+    style.setProperty('--recuo',(Math.min(largura,...perfil.map(([,w])=>w))-1)+'px');
+    style.setProperty('--largura-pe',(borda*2.7)+'px');
     style.setProperty('--origem',(-inicio*escala)+'px');
     style.setProperty('--diurna',1823*escala+'px');
     style.setProperty('--hora',fim*escala+'px');
