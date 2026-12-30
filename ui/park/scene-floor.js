@@ -22,9 +22,12 @@
   window.kingSceneFloor = (palco,id,arte) => {
     if(!cortes[id]) return;
     const [inicio,fim,base,largura,perfil] = cortes[id];
-    // Estenda apenas o trecho inferior de cada coluna. A sapata entra
-    // poucos pixels no piso para que até o canto externo fique apoiado.
-    const apoio=1419;
+    // A mesma curva define a paisagem, os dois pés e a iluminação noturna.
+    const limite=x=>{
+      const t=1-x/431.5;
+      return 1370+40*t*t+2*t**4;
+    };
+    const apoio=limite(0);
     const alongamento=(apoio-fim)/(base-fim);
     const altura=1415-inicio;
     let borda=largura;
@@ -37,8 +40,7 @@
     // O piso começa na terceira luz. A paisagem cobre todo o quarto aro.
     for(let i=0;i<=16;i++){
       const x=borda+(431.5-borda)*i/16;
-      const t=1-x/431.5;
-      pts.push([x,altura-45+40*t*t+2*t**4]);
+      pts.push([x,limite(x)-inicio]);
     }
     const lados=pts.concat(pts.slice(0,-1).reverse().map(([x,y])=>[863-x,y]));
     const escala=altura/(fim-inicio);
@@ -51,13 +53,14 @@
     style.setProperty('--escala-colunas',alongamento);
     style.setProperty('--arte-colunas',(-fim)+'px');
     style.setProperty('--largura-pe',borda+'px');
-    style.setProperty('--apoio',apoio+'px');
+    const interno=limite(borda);
+    style.setProperty('--fim-interno',((interno-fim)/alongamento)+'px');
     style.setProperty('--origem',(-inicio*escala)+'px');
     style.setProperty('--diurna',1823*escala+'px');
     style.setProperty('--hora',fim*escala+'px');
     // O rodapé do sprite pode ser mais estreito que o restante da coluna.
     style.setProperty('--fim-pe',(base-fim)+'px');
-    style.setProperty('--corte-aros',`polygon(${borda}px 0,${863-borda}px 0,${863-borda}px ${apoio-1300}px,100% ${apoio-1300}px,100% 100%,0 100%,0 ${apoio-1300}px,${borda}px ${apoio-1300}px)`);
+    style.setProperty('--corte-aros',`polygon(${borda}px 0,${863-borda}px 0,${863-borda}px ${interno-1300}px,100% ${apoio-1300}px,100% 100%,0 100%,0 ${apoio-1300}px,${borda}px ${interno-1300}px)`);
     palco.classList.add('kr-profundidade');
     const colunas=document.createElement('div');
     colunas.className='kr-colunas';

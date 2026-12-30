@@ -63,6 +63,11 @@
   clip-path: ellipse(calc(284.6px / var(--tr-grade)) calc(289.6px / var(--tr-grade)) at 227px 475.5px);
 }
 
+/* Mantenha a distância da coroa quando o conjunto sobe. */
+.park-circus-stage:has(.kr-wheel) .kr-hud-row :is(.kr-hud-balance,.kr-menu-button) {
+  margin-top:calc(-1 * var(--tr-elevacao) / var(--kr-hud-ratio,1)) !important;
+}
+
 /* Saldo */
 .park-circus-scene {
   --kr-gold: linear-gradient(#fff9a8, #ffbd0a 19%, #ff9110 53%, #ffdd4b 82%, #f47704);
@@ -80,8 +85,8 @@
   --halo: #df86ff;
   top: var(--tr-visor);
   left: var(--tr-x);
-  width: 164px;
-  height: 46px;
+  width: 150px;
+  height: 42px;
   box-sizing: border-box;
   pointer-events: none;
   white-space: nowrap;
@@ -105,7 +110,7 @@
   display: grid;
   place-items: center;
   transform: scale(.86);
-  font: 800 44px/1 'Baloo 2', sans-serif;
+  font: 800 40px/1 'Baloo 2', sans-serif;
   color: #fff;
   -webkit-text-stroke: .032em #fffcff;
   text-shadow: 0 0 .05em #fff9, 0 0 .18em var(--halo), 0 0 .29em var(--halo);
@@ -253,24 +258,12 @@
 }
 .kr-colunas::before, .kr-pe-esq {
   clip-path:polygon(0 0,100% 0,100% var(--degrau),var(--largura-pe) var(--degrau),
-                    var(--largura-pe) var(--fim-pe),0 var(--fim-pe));
+                    var(--largura-pe) var(--fim-interno),0 var(--fim-pe));
 }
 .kr-colunas::after, .kr-pe-dir {
   --recuo:calc(100% - var(--largura-pe));
-  clip-path:polygon(0 0,100% 0,100% var(--fim-pe),var(--recuo) var(--fim-pe),
+  clip-path:polygon(0 0,100% 0,100% var(--fim-pe),var(--recuo) var(--fim-interno),
                     var(--recuo) var(--degrau),0 var(--degrau));
-}
-.kr-profundidade::after {
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  top:calc(var(--apoio) - 4px);
-  height:15px;
-  --contato:radial-gradient(ellipse at 50% 0, #160f24c7, transparent 74%);
-  background:var(--contato) left top / calc(var(--largura-pe) + 12px) 100% no-repeat,
-             var(--contato) right top / calc(var(--largura-pe) + 12px) 100% no-repeat;
-  pointer-events:none;
 }
 .kr-profundidade > .kr-paisagem,
 .kr-profundidade > .kr-hora::after {
