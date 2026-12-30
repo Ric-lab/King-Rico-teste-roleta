@@ -234,8 +234,45 @@
   filter: saturate(.35) brightness(.62);
 }
 
-/* A paisagem segue o aro externo de luz, inclusive nas mudanças de horário. */
-.kr-life > .kr-profundidade::before,
+/* Mantém o acabamento original de cada destino até o contato com o aro. */
+.kr-colunas::before, .kr-colunas::after {
+  content:"";
+  position:absolute;
+  top:var(--topo-colunas);
+  width:82px;
+  height:var(--fim-pe);
+  background:var(--paisagem) left var(--arte-colunas) / 863px 1823px no-repeat;
+  pointer-events:none;
+}
+.kr-colunas::before { left:0; }
+.kr-colunas::after { right:0; background-position-x:right; }
+.kr-colunas::before, .kr-colunas::after, .kr-pe-esq, .kr-pe-dir {
+  transform-origin:top;
+  transform:scaleY(var(--escala-colunas));
+  --degrau:calc(var(--fim-pe) - 18px);
+}
+.kr-colunas::before, .kr-pe-esq {
+  clip-path:polygon(0 0,100% 0,100% var(--degrau),var(--largura-pe) var(--degrau),
+                    var(--largura-pe) var(--fim-pe),0 var(--fim-pe));
+}
+.kr-colunas::after, .kr-pe-dir {
+  --recuo:calc(100% - var(--largura-pe));
+  clip-path:polygon(0 0,100% 0,100% var(--fim-pe),var(--recuo) var(--fim-pe),
+                    var(--recuo) var(--degrau),0 var(--degrau));
+}
+.kr-profundidade::after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:calc(var(--apoio) - 4px);
+  height:15px;
+  --contato:radial-gradient(ellipse at 50% 0, #160f24c7, transparent 74%);
+  background:var(--contato) left top / calc(var(--largura-pe) + 12px) 100% no-repeat,
+             var(--contato) right top / calc(var(--largura-pe) + 12px) 100% no-repeat;
+  pointer-events:none;
+}
+.kr-profundidade > .kr-paisagem,
 .kr-profundidade > .kr-hora::after {
   content:"";
   position:absolute;
@@ -245,17 +282,9 @@
   height:var(--altura);
   clip-path:var(--corte);
   pointer-events:none;
-  box-sizing:border-box;
-  padding-inline:var(--recuo);
   --pintura:var(--diurna);
-  --sombra-pe:radial-gradient(ellipse at 50% 0, #160f24bd 15%, transparent 72%);
   background:
-    radial-gradient(ellipse 910px 285px at 50% calc(100% + 252px), #ffbc54a3 99%, transparent 104%),
-    var(--sombra-pe) left calc(-.5 * var(--largura-pe)) top var(--pe) / var(--largura-pe) 55px no-repeat,
-    var(--sombra-pe) right calc(-.5 * var(--largura-pe)) top var(--pe) / var(--largura-pe) 55px no-repeat,
-    var(--paisagem) center var(--origem) / 100% var(--pintura) no-repeat border-box content-box,
-    var(--paisagem) center var(--origem) / 128% var(--pintura) no-repeat;
+    radial-gradient(ellipse 825px 285px at 50% calc(100% + 243px), #ffbc54a3 99%, transparent 104%),
+    var(--paisagem) center var(--origem) / 100% var(--pintura) no-repeat;
 }
-.kr-profundidade > .kr-hora::after {
-  --pintura:var(--hora);
-}
+.kr-profundidade > .kr-hora::after { --pintura:var(--hora); }

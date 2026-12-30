@@ -22,19 +22,23 @@
   window.kingSceneFloor = (palco,id,arte) => {
     if(!cortes[id]) return;
     const [inicio,fim,base,largura,perfil] = cortes[id];
+    // Estenda apenas o trecho inferior de cada coluna. A sapata entra
+    // poucos pixels no piso para que até o canto externo fique apoiado.
+    const apoio=1419;
+    const alongamento=(apoio-fim)/(base-fim);
+    const altura=1415-inicio;
     let borda=largura;
     const pts=[[borda,0]];
     for(const [y,w] of perfil){
-      pts.push([borda,y-inicio],[w,y-inicio]);
+      const h=(y<fim ? y : fim+(y-fim)*alongamento)-inicio;
+      pts.push([borda,h],[w,h]);
       borda=w;
     }
-    pts.push([borda,base-inicio]);
-    // A quarta luz é o aro externo. O recorte termina na borda do seu brilho.
-    const altura=1376-inicio;
-    pts.push([0,base-inicio]);
+    // O piso começa na terceira luz. A paisagem cobre todo o quarto aro.
     for(let i=0;i<=16;i++){
-      const t=1-i/16;
-      pts.push([431.5*(1-t),altura-36+32*t*t+2*t**4]);
+      const x=borda+(431.5-borda)*i/16;
+      const t=1-x/431.5;
+      pts.push([x,altura-45+40*t*t+2*t**4]);
     }
     const lados=pts.concat(pts.slice(0,-1).reverse().map(([x,y])=>[863-x,y]));
     const escala=altura/(fim-inicio);
@@ -43,12 +47,22 @@
     style.setProperty('--corte','polygon('+lados.map(([x,y])=>x+'px '+y+'px').join(',')+')');
     style.setProperty('--inicio',inicio+'px');
     style.setProperty('--altura',altura+'px');
-    style.setProperty('--pe',(base-inicio)+'px');
-    style.setProperty('--recuo',(Math.min(largura,...perfil.map(([,w])=>w))-1)+'px');
-    style.setProperty('--largura-pe',(borda*2.7)+'px');
+    style.setProperty('--topo-colunas',fim+'px');
+    style.setProperty('--escala-colunas',alongamento);
+    style.setProperty('--arte-colunas',(-fim)+'px');
+    style.setProperty('--largura-pe',borda+'px');
+    style.setProperty('--apoio',apoio+'px');
     style.setProperty('--origem',(-inicio*escala)+'px');
     style.setProperty('--diurna',1823*escala+'px');
     style.setProperty('--hora',fim*escala+'px');
+    // O rodapé do sprite pode ser mais estreito que o restante da coluna.
+    style.setProperty('--fim-pe',(base-fim)+'px');
+    style.setProperty('--corte-aros',`polygon(${borda}px 0,${863-borda}px 0,${863-borda}px ${apoio-1300}px,100% ${apoio-1300}px,100% 100%,0 100%,0 ${apoio-1300}px,${borda}px ${apoio-1300}px)`);
     palco.classList.add('kr-profundidade');
+    const colunas=document.createElement('div');
+    colunas.className='kr-colunas';
+    const paisagem=document.createElement('div');
+    paisagem.className='kr-paisagem';
+    palco.append(colunas,paisagem);
   };
 })();
