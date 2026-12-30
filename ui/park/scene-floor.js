@@ -27,17 +27,33 @@
       const t=1-x/431.5;
       return 1370+40*t*t+2*t**4;
     };
-    // O centro luminoso do terceiro aro fica 2 unidades abaixo da borda.
-    const centroAro=x=>limite(x)+2;
-    const apoio=centroAro(0);
+    // A sapata cobre a faixa do terceiro aro até a linha do segundo.
+    const segundo=x=>{
+      const t=1-x/431.5;
+      return 1402+50*t*t+6*t**4;
+    };
+    const apoio=segundo(0);
     const alongamento=(apoio-fim)/(base-fim);
     const altura=1415-inicio;
+    const pe=perfil[perfil.length-1][1];
+    const topoPe=limite(pe);
     let borda=largura;
     const pts=[[borda,0]];
     for(const [y,w] of perfil){
       const h=(y<fim ? y : fim+(y-fim)*alongamento)-inicio;
+      if(h>=topoPe-inicio) break;
       pts.push([borda,h],[w,h]);
       borda=w;
+    }
+    // Os degraus abaixo da paisagem recortam a própria base, preservando
+    // o piso da cena nas laterais de cada degrau.
+    const degrau=(topoPe-fim)/alongamento;
+    const contorno=[[borda,degrau]];
+    let larguraAtual=borda;
+    for(const [y,w] of perfil){
+      if(y-fim<degrau) continue;
+      contorno.push([larguraAtual,y-fim],[w,y-fim]);
+      larguraAtual=w;
     }
     // O piso começa na terceira luz. A paisagem cobre todo o quarto aro.
     for(let i=0;i<=16;i++){
@@ -54,15 +70,19 @@
     style.setProperty('--topo-colunas',fim+'px');
     style.setProperty('--escala-colunas',alongamento);
     style.setProperty('--arte-colunas',(-fim)+'px');
-    style.setProperty('--largura-pe',borda+'px');
-    const interno=centroAro(borda);
-    style.setProperty('--fim-interno',((interno-fim)/alongamento)+'px');
+    const interno=segundo(pe);
+    contorno.push([pe,(interno-fim)/alongamento],[0,base-fim]);
+    const pontos=dir=>contorno.map(([x,y])=>
+      (dir?'calc(100% - '+x+'px)':x+'px')+' '+y+'px').join(',');
+    style.setProperty('--degrau',(degrau-1)+'px');
+    style.setProperty('--pe-esq',pontos(false));
+    style.setProperty('--pe-dir',pontos(true));
     style.setProperty('--origem',(-inicio*escala)+'px');
     style.setProperty('--diurna',1823*escala+'px');
     style.setProperty('--hora',fim*escala+'px');
     // O rodapé do sprite pode ser mais estreito que o restante da coluna.
     style.setProperty('--fim-pe',(base-fim)+'px');
-    style.setProperty('--corte-aros',`polygon(${borda}px 0,${863-borda}px 0,${863-borda}px ${interno-1300}px,100% ${apoio-1300}px,100% 100%,0 100%,0 ${apoio-1300}px,${borda}px ${interno-1300}px)`);
+    style.setProperty('--corte-aros',`polygon(${pe}px 0,${863-pe}px 0,${863-pe}px ${interno-1300}px,100% ${apoio-1300}px,100% 100%,0 100%,0 ${apoio-1300}px,${pe}px ${interno-1300}px)`);
     palco.classList.add('kr-profundidade');
     const colunas=document.createElement('div');
     colunas.className='kr-colunas';
