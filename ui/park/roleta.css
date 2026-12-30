@@ -239,7 +239,7 @@
   filter: saturate(.35) brightness(.62);
 }
 
-/* Mantém o acabamento original de cada destino até a base dos pilares. */
+/* Mantém o acabamento original de cada destino até o contato com o aro. */
 .kr-colunas::before, .kr-colunas::after {
   content:"";
   position:absolute;
@@ -264,26 +264,6 @@
   --recuo:calc(100% - var(--largura-pe));
   clip-path:polygon(0 0,100% 0,100% var(--fim-pe),var(--recuo) var(--fim-interno),
                     var(--recuo) var(--degrau),0 var(--degrau));
-}
-/* Sombra de contato no piso, antes do início do brilho. */
-.kr-profundidade::before, .kr-profundidade::after {
-  content:"";
-  position:absolute;
-  top:var(--apoio);
-  width:var(--largura-pe);
-  height:8px;
-  background:linear-gradient(#180e298c,transparent);
-  pointer-events:none;
-}
-.kr-profundidade::before {
-  left:0;
-  transform-origin:left top;
-  transform:skewY(calc(-1 * var(--inclinacao-pe)));
-}
-.kr-profundidade::after {
-  right:0;
-  transform-origin:right top;
-  transform:skewY(var(--inclinacao-pe));
 }
 .kr-profundidade > .kr-paisagem,
 .kr-profundidade > .kr-hora::after {

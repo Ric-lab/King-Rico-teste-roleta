@@ -27,9 +27,9 @@
       const t=1-x/431.5;
       return 1370+40*t*t+2*t**4;
     };
-    // Reserve uma faixa do piso entre os pés e o brilho da terceira luz.
-    const recuo=12;
-    const apoio=limite(0)-recuo;
+    // O centro luminoso do terceiro aro fica 2 unidades abaixo da borda.
+    const centroAro=x=>limite(x)+2;
+    const apoio=centroAro(0);
     const alongamento=(apoio-fim)/(base-fim);
     const altura=1415-inicio;
     let borda=largura;
@@ -55,9 +55,7 @@
     style.setProperty('--escala-colunas',alongamento);
     style.setProperty('--arte-colunas',(-fim)+'px');
     style.setProperty('--largura-pe',borda+'px');
-    const interno=limite(borda)-recuo;
-    style.setProperty('--apoio',apoio+'px');
-    style.setProperty('--inclinacao-pe',Math.atan((apoio-interno)/borda)+'rad');
+    const interno=centroAro(borda);
     style.setProperty('--fim-interno',((interno-fim)/alongamento)+'px');
     style.setProperty('--origem',(-inicio*escala)+'px');
     style.setProperty('--diurna',1823*escala+'px');
