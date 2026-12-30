@@ -14,18 +14,18 @@
   <div ref="{{ rStage }}" data-king-player="violet-v4" style="position:relative;width:100%;max-width:{{ size }};aspect-ratio:1;flex:0 0 auto;margin-top:15%;">
     <div data-k="registration" style="position:absolute;inset:0;">
       <div data-k="body" style="position:absolute;inset:0;transform-origin:50% 75%;will-change:transform;">
-      <img data-f="master" src="{{ masterSrc }}" alt="King Rico" style="position:absolute;inset:0;width:100%;height:100%;opacity:1;">
-      <img data-f="blink" src="{{ blinkSrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
-      <img data-f="wink" src="{{ winkSrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
-      <img data-f="look" src="{{ lookSrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
-      <img data-f="happy" src="{{ happySrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
-      <img data-f="sad" src="{{ sadSrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
-      <img data-f="surprised" src="assets/king-rico/violet-v4/surprised.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
-      <img data-f="crouch2" src="assets/king-rico/violet-v4/crouch2.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
-      <img data-f="cheerRise" src="assets/king-rico/violet-v4/cheerRise.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
-      <img data-f="cheer" src="assets/king-rico/violet-v4/cheer.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
-      <img data-f="cheerFall" src="assets/king-rico/violet-v4/cheerFall.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
-      <img data-f="land" src="assets/king-rico/violet-v4/land.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
+      <img loading="lazy" data-f="master" src="{{ masterSrc }}" alt="King Rico" style="position:absolute;inset:0;width:100%;height:100%;opacity:1;">
+      <img loading="lazy" data-f="blink" src="{{ blinkSrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
+      <img loading="lazy" data-f="wink" src="{{ winkSrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
+      <img loading="lazy" data-f="look" src="{{ lookSrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
+      <img loading="lazy" data-f="happy" src="{{ happySrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
+      <img loading="lazy" data-f="sad" src="{{ sadSrc }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
+      <img loading="lazy" data-f="surprised" src="assets/king-rico/violet-v4/surprised.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
+      <img loading="lazy" data-f="crouch2" src="assets/king-rico/violet-v4/crouch2.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
+      <img loading="lazy" data-f="cheerRise" src="assets/king-rico/violet-v4/cheerRise.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
+      <img loading="lazy" data-f="cheer" src="assets/king-rico/violet-v4/cheer.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
+      <img loading="lazy" data-f="cheerFall" src="assets/king-rico/violet-v4/cheerFall.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
+      <img loading="lazy" data-f="land" src="assets/king-rico/violet-v4/land.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;">
       </div>
     </div>
   </div>
@@ -57,12 +57,13 @@ class Component extends DCLogic {
       const src = img.getAttribute('src');
       if (window.__fcAsset) img.src = window.__fcAsset(src) || src;
       this._frames[img.dataset.f] = img;
-      img.decode?.().catch(() => {});
+      if (document.documentElement.dataset.king !== 'animado') img.decode?.().catch(() => {});
     });
     this._body = stage.querySelector('[data-k="body"]');
-    this._api = { tom: { forca: 1, sorri: false, ginga: 0, bis: false }, play: m => this.play(m), reelStop: column => {
+    this._api = { motor: null, humor: () => this.mood(), tom: { forca: 1, sorri: false, ginga: 0, bis: false }, play: m => this.play(m), reelStop: column => {
+      this._api.motor?.reelStop(column);
       if (this.mood() === "root") this._stop = {column, at:performance.now()};
-    } }; window.KingRico = this._api;
+    } }; window.KingRico = this._api; window.dispatchEvent(new Event('king-rico'));
     this._visibility = () => { this._last = performance.now(); if (this.mood() === 'idle') this.mt = this._last; };
     document.addEventListener('visibilitychange', this._visibility);
     const loop = now => { if (!document.hidden) this.frame(now); this.raf = requestAnimationFrame(loop); };
@@ -79,6 +80,7 @@ class Component extends DCLogic {
   }
   mood() { return this._active || this.props.mood || 'idle'; }
   play(m) {
+    this._api?.motor?.play(m);
     if (m === 'idle' && this._api?.tom.bis && ['cheer','dance'].includes(this._active) && performance.now() - this.mt < 2450) { this._bis = true; return; }
     this._bis = false; this._stop = null; this._active = m; this.mt = performance.now();
   }
@@ -178,6 +180,7 @@ class Component extends DCLogic {
   frame(now) {
     const stage = this.rStage.current; if (!stage || !this._frames) return;
     if (this._bis && now - this.mt >= 2500) this.play('idle');
+    if (this._api.motor) { const m = this.mood(); if (stage.dataset.kingReaction !== m) stage.dataset.kingReaction = m; return this._api.motor.quadro(now); }
     const m = this.mood(), u = Math.max(0,(now-this.mt)/1000), q = this.pose(now/1000,u,m), forca = this._api.tom.forca; q.y *= forca; q.r *= forca;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) { q.y = 0; q.r = 0; q.sx = 1; q.sy = 1; }

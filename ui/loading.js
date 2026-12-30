@@ -10,7 +10,13 @@
   const blockedEvents=['pointerdown','pointerup','click','keydown'];
   blockedEvents.forEach(type=>window.addEventListener(type,blockGame,{capture:true,passive:false}));
   const message=screen.querySelector('[data-boot-message]');
-  const art=JSON.parse(document.getElementById('kr-essential-art')?.textContent||'[]');
+  // King animado ou o de antes (aba Escolhas): só as imagens do escolhido seguram a abertura. Com menos movimento ligado no aparelho, o de antes.
+  const raiz=document.documentElement;let rei='animado',reiDesde=0;
+  try{if(localStorage.getItem('kingRico.teste.king')==='antes')rei='antes';}catch{}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)rei='antes';raiz.dataset.king=rei;
+  // Esta regra entra já aqui: o estilo do jogo pode chegar depois do King, e as imagens do de antes, à vista, baixariam à toa.
+  document.head.insertAdjacentHTML('beforeend','<style>[data-king=animado] [data-king-player] [data-k=body]{display:none}</style>');
+  const doOutro=rei==='animado'?/\/king-rico\/violet-v4\//:/\/roda-king\b/,art=JSON.parse(document.getElementById('kr-essential-art')?.textContent||'[]').filter(src=>!doOutro.test(src));
   const loadImage=src=>new Promise((resolve,reject)=>{
     const img=new Image(),deadline=setTimeout(()=>reject(new Error('Image timeout')),90000);
     img.onload=async()=>{try{await img.decode();clearTimeout(deadline);resolve();}catch(e){clearTimeout(deadline);reject(e);}};
@@ -49,6 +55,9 @@
     if(game==='clown'&&!window.ClownBall?.texs)return;
     if(game==='bounce'&&!window.Bounce3D?.scene)return;
     if(game==='circus'&&!mounted?.state?.ready)return;
+    // O King aparece junto com a tela: o animado já ligado, ou as imagens do de antes prontas. Em internet lenta ele chegava depois dela. A tela não espera por ele mais que quatro segundos.
+    const poses=game==='circus'&&!window.KingRico?.motor&&[...document.querySelectorAll('[data-king-player] [data-f]')];
+    if(poses&&!(poses.length&&poses.every(n=>n.complete))&&(reiDesde||=Date.now())+4000>Date.now())return;
     if(mounted && !paint)paint=requestAnimationFrame(()=>requestAnimationFrame(dismiss));
   }
   retry.addEventListener('click',()=>location.reload());
