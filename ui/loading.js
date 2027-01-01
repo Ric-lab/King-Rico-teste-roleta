@@ -10,13 +10,13 @@
   const blockedEvents=['pointerdown','pointerup','click','keydown'];
   blockedEvents.forEach(type=>window.addEventListener(type,blockGame,{capture:true,passive:false}));
   const message=screen.querySelector('[data-boot-message]');
-  // King animado ou o de antes (aba Escolhas): só as imagens do escolhido seguram a abertura. Com menos movimento ligado no aparelho, o de antes.
-  const raiz=document.documentElement;let rei='animado',reiDesde=0;
-  try{if(localStorage.getItem('kingRico.teste.king')==='antes')rei='antes';}catch{}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)rei='antes';raiz.dataset.king=rei;
+  // Rico Robot, King animado ou o de antes (aba Escolhas): só as imagens do escolhido seguram a abertura. Com menos movimento ligado no aparelho, no lugar do King animado entra o de antes.
+  const raiz=document.documentElement;let rei='rico',reiDesde=0;
+  try{const q=localStorage.getItem('kingRico.teste.personagem');if(q==='antes'||q==='animado')rei=q;}catch{}
+  if(rei==='animado'&&matchMedia('(prefers-reduced-motion: reduce)').matches)rei='antes';raiz.dataset.king=rei;
   // Esta regra entra já aqui: o estilo do jogo pode chegar depois do King, e as imagens do de antes, à vista, baixariam à toa.
-  document.head.insertAdjacentHTML('beforeend','<style>[data-king=animado] [data-king-player] [data-k=body]{display:none}</style>');
-  const doOutro=rei==='animado'?/\/king-rico\/violet-v4\//:/\/roda-king\b/,art=JSON.parse(document.getElementById('kr-essential-art')?.textContent||'[]').filter(src=>!doOutro.test(src));
+  document.head.insertAdjacentHTML('beforeend','<style>:is([data-king=animado],[data-king=rico]) [data-king-player] [data-k=body]{display:none}</style>');
+  const doOutro={rico:/\/king-rico\/violet-v4\/|\/roda-king\b/,animado:/\/king-rico\/violet-v4\/|\/roda-rico-/,antes:/\/roda-(king|rico)\b/}[rei],art=JSON.parse(document.getElementById('kr-essential-art')?.textContent||'[]').filter(src=>!doOutro.test(src));
   const loadImage=src=>new Promise((resolve,reject)=>{
     const img=new Image(),deadline=setTimeout(()=>reject(new Error('Image timeout')),90000);
     img.onload=async()=>{try{await img.decode();clearTimeout(deadline);resolve();}catch(e){clearTimeout(deadline);reject(e);}};

@@ -57,7 +57,7 @@ class Component extends DCLogic {
       const src = img.getAttribute('src');
       if (window.__fcAsset) img.src = window.__fcAsset(src) || src;
       this._frames[img.dataset.f] = img;
-      if (document.documentElement.dataset.king !== 'animado') img.decode?.().catch(() => {});
+      if (document.documentElement.dataset.king === 'antes') img.decode?.().catch(() => {});
     });
     this._body = stage.querySelector('[data-k="body"]');
     this._api = { motor: null, humor: () => this.mood(), tom: { forca: 1, sorri: false, ginga: 0, bis: false }, play: m => this.play(m), reelStop: column => {
